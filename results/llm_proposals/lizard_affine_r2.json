@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_affine",
+ "round": 2,
+ "direction": "bg2c",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "disagree_mean",
+   "hypothesis": "Pixels where the model consistently disagreed with the noisy label during training are more likely to be mislabeled."
+  },
+  {
+   "expression": "disagree_early",
+   "hypothesis": "Early training disagreement indicates the model initially rejected the noisy label, suggesting higher mislabeling probability."
+  },
+  {
+   "expression": "disagree_late",
+   "hypothesis": "Late-stage disagreement suggests the model corrected itself, implying the original label was likely incorrect."
+  },
+  {
+   "expression": "-memorization",
+   "hypothesis": "Lower memorization values indicate the model did not overfit to the noisy label, making mislabeling more probable."
+  },
+  {
+   "expression": "1 - purity",
+   "hypothesis": "Regions with low class purity (mixed predictions) are more likely to contain mislabeled pixels."
+  },
+  {
+   "expression": "1 / area",
+   "hypothesis": "Smaller regions are more likely to be spurious or mislabeled artifacts."
+  },
+  {
+   "expression": "local_flag_density",
+   "hypothesis": "High local density of candidate pixels suggests clustered errors, increasing individual mislabeling likelihood."
+  },
+  {
+   "expression": "1 - neighbor_pred_agreement",
+   "hypothesis": "Pixels with dissimilar neighbors are more likely to be mislabeled due to inconsistent predictions."
+  },
+  {
+   "expression": "1 - pred_persistence",
+   "hypothesis": "Low prediction persistence across training epochs indicates unstable model confidence, suggesting mislabeling."
+  },
+  {
+   "expression": "1 - p_pred",
+   "hypothesis": "Low final prediction probability for the model's class implies uncertainty, making mislabeling more probable."
+  },
+  {
+   "expression": "disagree_mean * (1 - pred_persistence)",
+   "hypothesis": "Combines high disagreement with unstable predictions to identify uncertain mislabelings."
+  },
+  {
+   "expression": "zscore(disagree_mean)",
+   "hypothesis": "Standardized disagreement scores highlight outliers that deviate from the global distribution, indicating potential errors."
+  },
+  {
+   "expression": "aspect",
+   "hypothesis": "High aspect ratio regions are irregular and more likely to represent mislabeled or fragmented objects."
+  },
+  {
+   "expression": "1 - bbox_fill",
+   "hypothesis": "Poorly filled bounding boxes suggest irregular shapes, which are more likely to be mislabeled."
+  },
+  {
+   "expression": "1 / dist_label_edge",
+   "hypothesis": "Pixels near label edges are more ambiguous and prone to boundary mislabeling."
+  },
+  {
+   "expression": "1 / touching_cell_area",
+   "hypothesis": "Pixels adjacent to small cells are more likely to be mislabeled background or vice versa."
+  },
+  {
+   "expression": "n_pred_classes",
+   "hypothesis": "Regions with multiple predicted classes indicate label noise or complex, mislabeled structures."
+  },
+  {
+   "expression": "disagree_mean - memorization",
+   "hypothesis": "Balances disagreement magnitude against memorization to identify noise-resistant errors."
+  },
+  {
+   "expression": "rank(disagree_max)",
+   "hypothesis": "Pixels with the highest maximum disagreement across epochs are prioritized as likely mislabeled."
+  },
+  {
+   "expression": "local_disagree_mean - region_disagree_mean",
+   "hypothesis": "Local disagreement exceeding regional norms highlights localized noise or errors."
+  },
+  {
+   "expression": "1 / log_area",
+   "hypothesis": "Log-transformed area normalization emphasizes small regions more likely to be mislabeled."
+  },
+  {
+   "expression": "frac_disagree",
+   "hypothesis": "Pixels where the model disagreed with the label for a higher fraction of training epochs are more likely mislabeled."
+  },
+  {
+   "expression": "combo_early_max",
+   "hypothesis": "Early maximum disagreement combined with memorization captures noise patterns from initial training phases."
+  },
+  {
+   "expression": "combo_late_persist",
+   "hypothesis": "Late-stage prediction persistence combined with disagreement identifies stable but potentially incorrect labels."
+  }
+ ]
+}

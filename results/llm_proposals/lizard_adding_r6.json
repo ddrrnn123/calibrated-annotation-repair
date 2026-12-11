@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_adding",
+ "round": 6,
+ "direction": "c2bg",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "rank(disagree_mean)",
+   "hypothesis": "Pixels with higher average disagreement across training epochs are more likely mislabeled."
+  },
+  {
+   "expression": "rank(disagree_max)",
+   "hypothesis": "Peak disagreement during training indicates higher probability of mislabeling."
+  },
+  {
+   "expression": "rank(disagree_early)",
+   "hypothesis": "Early-stage disagreement suggests persistent noise in the label."
+  },
+  {
+   "expression": "rank(disagree_late)",
+   "hypothesis": "Late-stage disagreement reflects model uncertainty about the label."
+  },
+  {
+   "expression": "-memorization",
+   "hypothesis": "Negative memorization values correlate with noisy labels."
+  },
+  {
+   "expression": "rank(frac_disagree)",
+   "hypothesis": "Frequent disagreement across epochs indicates unreliable labels."
+  },
+  {
+   "expression": "1 - pred_persistence",
+   "hypothesis": "Low prediction persistence implies unstable, likely incorrect labels."
+  },
+  {
+   "expression": "region_disagree_mean",
+   "hypothesis": "Region-level disagreement aggregates local noise patterns."
+  },
+  {
+   "expression": "1 / (area + 1)",
+   "hypothesis": "Smaller regions are more likely to represent labeling artifacts."
+  },
+  {
+   "expression": "1 - purity",
+   "hypothesis": "Mixed-class regions indicate boundary or class ambiguity."
+  },
+  {
+   "expression": "1 / (dist_label_edge + 1)",
+   "hypothesis": "Pixels near label edges are more prone to boundary errors."
+  },
+  {
+   "expression": "1 / (touching_cell_area + 1)",
+   "hypothesis": "Small adjacent cells suggest spurious or fragmented labels."
+  },
+  {
+   "expression": "local_flag_density",
+   "hypothesis": "High local candidate density indicates clustered labeling errors."
+  },
+  {
+   "expression": "local_disagree_mean",
+   "hypothesis": "Locally concentrated disagreement highlights error-prone neighborhoods."
+  },
+  {
+   "expression": "1 - neighbor_pred_agreement",
+   "hypothesis": "Low neighbor agreement suggests isolated, inconsistent labels."
+  },
+  {
+   "expression": "disagree_mean * (1 - purity)",
+   "hypothesis": "Combined model disagreement and class ambiguity increases error likelihood."
+  },
+  {
+   "expression": "disagree_mean / (area + 1)",
+   "hypothesis": "Disagreement intensity per pixel is higher in small noisy regions."
+  },
+  {
+   "expression": "zscore(disagree_mean)",
+   "hypothesis": "Statistically significant disagreement from the mean indicates true errors."
+  },
+  {
+   "expression": "rank(disagree_mean) * rank(1 - purity)",
+   "hypothesis": "Joint ranking of disagreement and purity captures compound error signals."
+  },
+  {
+   "expression": "combo_early_max_mem",
+   "hypothesis": "Early maximum disagreement combined with memorization reveals noise patterns."
+  },
+  {
+   "expression": "final_disagree - memorization",
+   "hypothesis": "Final disagreement adjusted for memorization isolates meaningful noise."
+  },
+  {
+   "expression": "1 - p_pred",
+   "hypothesis": "Low final prediction confidence correlates with incorrect labels."
+  },
+  {
+   "expression": "aspect",
+   "hypothesis": "Irregularly shaped regions are more likely to contain labeling errors."
+  },
+  {
+   "expression": "1 - bbox_fill",
+   "hypothesis": "Poorly filled bounding boxes indicate fragmented or noisy regions."
+  }
+ ]
+}

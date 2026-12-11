@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_missing",
+ "round": 10,
+ "direction": "bg2c",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "disagree_mean",
+   "hypothesis": "Pixels with higher average disagreement during training are more likely to be mislabelled."
+  },
+  {
+   "expression": "disagree_early",
+   "hypothesis": "Early training disagreement indicates initial model uncertainty about the label."
+  },
+  {
+   "expression": "-memorization",
+   "hypothesis": "Negative memorization scores suggest the model overfit to noisy labels."
+  },
+  {
+   "expression": "1 - pred_persistence",
+   "hypothesis": "Low prediction persistence implies unstable learning dynamics for this pixel."
+  },
+  {
+   "expression": "-log_area",
+   "hypothesis": "Smaller regions are more likely to represent labeling noise."
+  },
+  {
+   "expression": "local_flag_density * local_disagree_mean",
+   "hypothesis": "Clusters of candidates with high local disagreement form suspicious patterns."
+  },
+  {
+   "expression": "1 / dist_label_edge",
+   "hypothesis": "Pixels near label edges are more likely to have boundary errors."
+  },
+  {
+   "expression": "1 - p_pred",
+   "hypothesis": "Low final prediction probability indicates model uncertainty about the assigned label."
+  },
+  {
+   "expression": "disagree_mean - memorization",
+   "hypothesis": "Combining disagreement and memorization captures both learning instability and overfitting."
+  },
+  {
+   "expression": "1 - bbox_fill + aspect",
+   "hypothesis": "Irregularly shaped regions with poor fill ratios are more likely to be mislabelled."
+  },
+  {
+   "expression": "1 - neighbor_pred_agreement",
+   "hypothesis": "Pixels with low neighbor prediction agreement are likely labeling outliers."
+  },
+  {
+   "expression": "-log1p(touching_cell_area)",
+   "hypothesis": "Small connected cell areas are more likely to represent spurious labels."
+  },
+  {
+   "expression": "disagree_max",
+   "hypothesis": "Maximum disagreement across training epochs indicates persistent label conflict."
+  },
+  {
+   "expression": "region_disagree_mean * local_flag_density",
+   "hypothesis": "High regional disagreement in dense candidate areas amplifies correction potential."
+  },
+  {
+   "expression": "zscore(disagree_mean)",
+   "hypothesis": "Standardized disagreement scores normalize for feature distribution variations."
+  },
+  {
+   "expression": "disagree_early - disagree_late",
+   "hypothesis": "Early-to-late disagreement trends reveal evolving model confidence patterns."
+  },
+  {
+   "expression": "n_pred_classes",
+   "hypothesis": "Regions with multiple predicted classes are more likely to contain labeling errors."
+  },
+  {
+   "expression": "sqrt(disagree_mean)",
+   "hypothesis": "Square-root transformed disagreement reduces saturation in high-disagreement regions."
+  },
+  {
+   "expression": "rank(disagree_max)",
+   "hypothesis": "Percentile-ranked maximum disagreement prioritizes extreme outliers."
+  },
+  {
+   "expression": "(1 - purity) * log_area",
+   "hypothesis": "Impure small regions represent high-potential labeling errors."
+  },
+  {
+   "expression": "local_disagree_mean",
+   "hypothesis": "Local neighborhood disagreement highlights spatially coherent error patterns."
+  },
+  {
+   "expression": "disagree_max - memorization",
+   "hypothesis": "Combining peak disagreement with memorization captures both intensity and overfitting."
+  },
+  {
+   "expression": "log1p(area)",
+   "hypothesis": "Log-transformed area normalizes size effects for small vs large regions."
+  },
+  {
+   "expression": "combo_early_max",
+   "hypothesis": "Early maximum disagreement combinations capture critical learning phase conflicts."
+  }
+ ]
+}

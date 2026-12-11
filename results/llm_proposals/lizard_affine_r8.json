@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_affine",
+ "round": 8,
+ "direction": "bg2c",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "final_disagree + disagree_mean",
+   "hypothesis": "Pixels where the model consistently disagreed with the noisy label across training are more likely mislabelled."
+  },
+  {
+   "expression": "-memorization",
+   "hypothesis": "Lower memorization indicates the model did not overfit to the noisy label, making correction more likely beneficial."
+  },
+  {
+   "expression": "disagree_early * disagree_late",
+   "hypothesis": "Persistent disagreement across both early and late training stages suggests stronger evidence of label error."
+  },
+  {
+   "expression": "disagree_mean - pred_persistence",
+   "hypothesis": "Disagreement that persists without stable predictions indicates conflicting signals about the true label."
+  },
+  {
+   "expression": "local_flag_density * local_disagree_mean",
+   "hypothesis": "Clusters of candidates with high local disagreement form regions likely to contain multiple errors."
+  },
+  {
+   "expression": "(1 / (1 + area)) * (1 - bbox_fill)",
+   "hypothesis": "Small, irregularly shaped regions are more likely to be spurious noise."
+  },
+  {
+   "expression": "aspect / (1 + bbox_fill)",
+   "hypothesis": "High aspect ratios combined with low fill suggest unnatural object shapes likely to be errors."
+  },
+  {
+   "expression": "1 - purity",
+   "hypothesis": "Regions with mixed predicted classes are more likely to contain mislabelled pixels."
+  },
+  {
+   "expression": "dist_label_edge * region_disagree_mean",
+   "hypothesis": "Pixels near object edges in high-disagreement regions are more likely boundary errors."
+  },
+  {
+   "expression": "area / (1 + touching_cell_area)",
+   "hypothesis": "Small regions attached to large cells are more likely to be spurious protrusions."
+  },
+  {
+   "expression": "1 - neighbor_pred_agreement",
+   "hypothesis": "Pixels whose neighbors disagree in predictions are more likely to be isolated errors."
+  },
+  {
+   "expression": "disagree_max - p_pred",
+   "hypothesis": "High peak disagreement combined with low final confidence suggests label uncertainty."
+  },
+  {
+   "expression": "disagree_max + abs(memorization)",
+   "hypothesis": "Strong disagreement combined with memorization patterns indicates conflicting learning signals."
+  },
+  {
+   "expression": "zscore(disagree_mean)",
+   "hypothesis": "Standardized disagreement scores highlight outliers most likely to be mislabelled."
+  },
+  {
+   "expression": "rank(disagree_early)",
+   "hypothesis": "Top percentiles of early disagreement capture rare but significant label conflicts."
+  },
+  {
+   "expression": "disagree_mean * local_disagree_mean",
+   "hypothesis": "Pixels with both global and local disagreement are more likely to be part of systematic errors."
+  },
+  {
+   "expression": "log_area / aspect",
+   "hypothesis": "Small log-area combined with elongated shapes indicates unnatural object candidates."
+  },
+  {
+   "expression": "(disagree_early + disagree_late) / pred_persistence",
+   "hypothesis": "Persistent disagreement across training without prediction stability suggests label noise."
+  },
+  {
+   "expression": "dist_label_edge * local_flag_density",
+   "hypothesis": "Edge pixels in high-error-density regions are more likely boundary mislabelings."
+  },
+  {
+   "expression": "(1 - neighbor_pred_agreement) * (1 - purity)",
+   "hypothesis": "Combined local and regional inconsistency strongly indicates label errors."
+  },
+  {
+   "expression": "disagree_mean * frac_disagree",
+   "hypothesis": "High proportion and magnitude of disagreement both indicate stronger label conflict."
+  },
+  {
+   "expression": "combo_early_max * disagree_mean",
+   "hypothesis": "Early max disagreement combined with overall disagreement highlights persistent conflicts."
+  },
+  {
+   "expression": "touching_cell_area / dist_label_edge",
+   "hypothesis": "Large cells with pixels close to their edges are more likely to have boundary errors."
+  },
+  {
+   "expression": "disagree_mean * (1 - neighbor_pred_agreement)",
+   "hypothesis": "Disagreement confirmed by neighbor disagreement indicates localized label inconsistencies."
+  }
+ ]
+}

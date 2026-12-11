@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_missing",
+ "round": 8,
+ "direction": "bg2c",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "disagree_mean",
+   "hypothesis": "Pixels where the model consistently disagreed with the noisy label during training are more likely to be mislabelled."
+  },
+  {
+   "expression": "disagree_early * disagree_late",
+   "hypothesis": "Pixels with high disagreement both early and late in training are more likely to be mislabelled."
+  },
+  {
+   "expression": "-memorization",
+   "hypothesis": "Pixels where the model failed to memorize the noisy label (low memorization) are more likely to be mislabelled."
+  },
+  {
+   "expression": "1 - pred_persistence",
+   "hypothesis": "Pixels with unstable model predictions across training epochs are more likely to be mislabelled."
+  },
+  {
+   "expression": "local_flag_density * local_disagree_mean",
+   "hypothesis": "Pixels in clusters of candidates with high local disagreement are more likely to be part of a mislabelled region."
+  },
+  {
+   "expression": "1 / clip(area, 1, 1e9)",
+   "hypothesis": "Small regions are more likely to be spurious or mislabelled."
+  },
+  {
+   "expression": "1 - bbox_fill",
+   "hypothesis": "Regions with irregular shapes (poor bounding-box fill) are more likely to be mislabelled."
+  },
+  {
+   "expression": "dist_label_edge",
+   "hypothesis": "Pixels near label edges are more likely to be boundary errors."
+  },
+  {
+   "expression": "combo_early_max_mem - combo_late_persist",
+   "hypothesis": "Pixels with high early disagreement but low late persistence may represent transient model uncertainty."
+  },
+  {
+   "expression": "frac_disagree * (1 - purity)",
+   "hypothesis": "Regions with high disagreement and low internal class consistency are more likely to be mislabelled."
+  },
+  {
+   "expression": "p_pred",
+   "hypothesis": "High model confidence in the predicted class suggests the noisy label is incorrect when it differs."
+  },
+  {
+   "expression": "1 - neighbor_pred_agreement",
+   "hypothesis": "Pixels with low neighbor class agreement are more likely to be mislabelled."
+  },
+  {
+   "expression": "1 / clip(touching_cell_area, 1, 1e9)",
+   "hypothesis": "Pixels in small cells are more likely to be false positives."
+  },
+  {
+   "expression": "zscore(disagree_mean) + zscore(final_disagree)",
+   "hypothesis": "Combined standardized disagreement signals provide a robust mislabelling indicator."
+  },
+  {
+   "expression": "disagree_early - disagree_late",
+   "hypothesis": "Pixels where disagreement increased over training may represent learning corrections."
+  },
+  {
+   "expression": "log1p(area) * (1 - bbox_fill)",
+   "hypothesis": "Large, irregular regions are more likely to contain mislabelled pixels."
+  },
+  {
+   "expression": "where(n_pred_classes > 1, 1 - purity, 0)",
+   "hypothesis": "Regions with multiple predicted classes and low purity are more likely to be mislabelled."
+  },
+  {
+   "expression": "rank(disagree_max) * rank(1 - p_pred)",
+   "hypothesis": "Top-ranked pixels with high maximum disagreement and low final confidence are most likely mislabelled."
+  },
+  {
+   "expression": "aspect / bbox_fill",
+   "hypothesis": "Elongated regions with poor shape fill are more likely to be mislabelled."
+  },
+  {
+   "expression": "disagree_mean * (1 - neighbor_pred_agreement)",
+   "hypothesis": "Pixels with both high disagreement and poor local class agreement are more likely to be mislabelled."
+  },
+  {
+   "expression": "memorization * (1 - disagree_mean)",
+   "hypothesis": "Pixels with high memorization but low disagreement may represent overfitting to noise."
+  },
+  {
+   "expression": "region_disagree_mean - local_disagree_mean",
+   "hypothesis": "Pixels where regional and local disagreement diverge may indicate boundary errors."
+  },
+  {
+   "expression": "sqrt(final_disagree) * (1 - pred_persistence)",
+   "hypothesis": "Combining final disagreement with prediction instability provides a non-linear mislabelling signal."
+  },
+  {
+   "expression": "where(aspect > 2, 1 - bbox_fill, 0)",
+   "hypothesis": "Extremely elongated regions with poor shape fill are more likely to be mislabelled."
+  }
+ ]
+}

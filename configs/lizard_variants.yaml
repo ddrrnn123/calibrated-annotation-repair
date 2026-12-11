@@ -1,0 +1,46 @@
+# Per-variant settings of the Lizard experiments (MIDL 2027).
+# Generated from the experiment records; do not edit by hand.
+# direction: bg2c = background-to-cell (paint), c2bg = cell-to-background (erase).
+# pstar: break-even precision, D0/2 (bg2c) or 1 - D0/2 (c2bg), D0 = binary foreground Dice
+#   of the noisy calibration labels. stop_round: K of calibration break-even per chain.
+selection:
+  top_fraction: 0.10
+  n_proposals: 24
+  max_rounds: 10
+variants:
+  lizard_shrinkage:
+    noise_type: shrinkage
+    noise_parameters: "lin0.5; reduce the linear size of every instance by 50%; target area is approximately 0.25 times the original area"
+    direction: bg2c
+    pstar: 0.2152
+    stop_round: {llm: 10, blind: 10}
+  lizard_missing:
+    noise_type: missing
+    noise_parameters: "r=0.5; randomly remove approximately 50% of instance annotations from each image"
+    direction: bg2c
+    pstar: 0.3327
+    stop_round: {llm: 10, blind: 10}
+  lizard_affine:
+    noise_type: affine
+    noise_parameters: "randomly select 50% of instances; rotate around the instance centroid within [-30, 30] degrees and translate along x/y within [-10, 10] pixels"
+    direction: bg2c
+    pstar: 0.3407
+    stop_round: {llm: 3, blind: 3}
+  lizard_expansion:
+    noise_type: expansion
+    noise_parameters: "lin0.5; increase the linear size of every instance by 50%; target area is approximately 2.25 times the original area"
+    direction: c2bg
+    pstar: 0.6834
+    stop_round: {llm: 10, blind: 10}
+  lizard_edgenoise_mix:
+    noise_type: edgenoise_mix
+    noise_parameters: "smooth about 50% of instance boundaries using morphological opening and closing with radius 2; roughen the remaining boundaries toward dark nucleus-like pixels within radius 3"
+    direction: c2bg
+    pstar: 0.5849
+    stop_round: {llm: 10, blind: 9}
+  lizard_adding:
+    noise_type: adding
+    noise_parameters: "r=0.5; add up to ceil(0.5 x original instance count) false-positive instances; candidates generated using HED stain separation, Otsu thresholding, and morphology"
+    direction: c2bg
+    pstar: 0.5651
+    stop_round: {llm: 1, blind: 1}

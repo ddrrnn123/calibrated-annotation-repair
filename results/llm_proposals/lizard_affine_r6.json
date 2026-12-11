@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_affine",
+ "round": 6,
+ "direction": "bg2c",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "disagree_mean",
+   "hypothesis": "Higher disagreement during training indicates potential mislabeling."
+  },
+  {
+   "expression": "-memorization",
+   "hypothesis": "Negative memorization suggests the model did not commit to the noisy label."
+  },
+  {
+   "expression": "-log_area",
+   "hypothesis": "Smaller regions are more likely to be noisy or incorrect."
+  },
+  {
+   "expression": "1 - purity",
+   "hypothesis": "Low region purity implies mixed classes and unreliable labels."
+  },
+  {
+   "expression": "dist_label_edge",
+   "hypothesis": "Pixels far from labeled edges are more likely to be mislabeled."
+  },
+  {
+   "expression": "1 - neighbor_pred_agreement",
+   "hypothesis": "Low neighbor agreement suggests inconsistency with surrounding pixels."
+  },
+  {
+   "expression": "local_flag_density",
+   "hypothesis": "High local flag density indicates clusters of potential errors."
+  },
+  {
+   "expression": "1 - p_pred",
+   "hypothesis": "Low final prediction probability indicates uncertain class assignment."
+  },
+  {
+   "expression": "aspect",
+   "hypothesis": "High aspect ratio suggests irregular shapes that may be incorrect."
+  },
+  {
+   "expression": "1 - bbox_fill",
+   "hypothesis": "Low bounding box fill indicates sparse regions, possibly errors."
+  },
+  {
+   "expression": "n_pred_classes",
+   "hypothesis": "More predicted classes in a region implies inconsistency."
+  },
+  {
+   "expression": "1 - pred_persistence",
+   "hypothesis": "Low prediction persistence suggests unstable model behavior."
+  },
+  {
+   "expression": "touching_cell_area",
+   "hypothesis": "Large touching cell area may indicate proximity to correct labels."
+  },
+  {
+   "expression": "disagree_max + disagree_early",
+   "hypothesis": "Combining maximum and early disagreement captures dynamic training signals."
+  },
+  {
+   "expression": "disagree_mean * (-memorization)",
+   "hypothesis": "Interaction between disagreement and memorization highlights conflicting signals."
+  },
+  {
+   "expression": "rank(disagree_mean)",
+   "hypothesis": "Ranking by disagreement normalizes across different scales."
+  },
+  {
+   "expression": "zscore(disagree_mean)",
+   "hypothesis": "Z-score of disagreement accounts for feature distribution."
+  },
+  {
+   "expression": "(1 - purity) * log_area",
+   "hypothesis": "Combining region size and purity improves reliability assessment."
+  },
+  {
+   "expression": "local_disagree_mean * (1 - neighbor_pred_agreement)",
+   "hypothesis": "Local disagreement combined with neighbor disagreement highlights inconsistencies."
+  },
+  {
+   "expression": "local_flag_density * (1 - purity)",
+   "hypothesis": "High local flag density with low purity indicates error clusters."
+  },
+  {
+   "expression": "dist_label_edge / (touching_cell_area + 1)",
+   "hypothesis": "Distance to edge adjusted by cell area improves spatial accuracy."
+  },
+  {
+   "expression": "combo_early_max",
+   "hypothesis": "Early training dynamics capture initial model uncertainty."
+  },
+  {
+   "expression": "(1 - p_pred) * disagree_mean",
+   "hypothesis": "Balancing prediction confidence with disagreement improves error detection."
+  },
+  {
+   "expression": "combo_late_persist",
+   "hypothesis": "Late persistence captures model confidence in final training stages."
+  }
+ ]
+}

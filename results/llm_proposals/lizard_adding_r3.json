@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_adding",
+ "round": 3,
+ "direction": "c2bg",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "disagree_max",
+   "hypothesis": "Pixels with maximum disagreement during training are more likely to be mislabeled."
+  },
+  {
+   "expression": "disagree_early",
+   "hypothesis": "Early training disagreement is a stronger indicator of noisy labels than late disagreement."
+  },
+  {
+   "expression": "-memorization",
+   "hypothesis": "Low memorization scores correlate with higher likelihood of label errors."
+  },
+  {
+   "expression": "disagree_mean",
+   "hypothesis": "Average disagreement across training epochs reflects label reliability."
+  },
+  {
+   "expression": "1 - purity",
+   "hypothesis": "Regions with low class purity are more likely to contain mislabeled pixels."
+  },
+  {
+   "expression": "1 / (log1p(area) + 1)",
+   "hypothesis": "Smaller regions are more likely to be spurious label artifacts."
+  },
+  {
+   "expression": "1 / (dist_label_edge + 1)",
+   "hypothesis": "Pixels near labeled cell edges have higher mislabeling probability."
+  },
+  {
+   "expression": "local_flag_density",
+   "hypothesis": "High local candidate density indicates clustered label errors."
+  },
+  {
+   "expression": "1 - pred_persistence",
+   "hypothesis": "Unstable predictions across training suggest noisy labels."
+  },
+  {
+   "expression": "disagree_max + (-memorization)",
+   "hypothesis": "Combined disagreement and anti-memorization signals enhance error detection."
+  },
+  {
+   "expression": "aspect",
+   "hypothesis": "Irregularly shaped regions are more likely to contain label errors."
+  },
+  {
+   "expression": "1 - neighbor_pred_agreement",
+   "hypothesis": "Pixels with disagreeing neighbors are more likely mislabeled."
+  },
+  {
+   "expression": "local_disagree_mean",
+   "hypothesis": "Local disagreement concentration highlights noisy areas."
+  },
+  {
+   "expression": "1 - p_pred",
+   "hypothesis": "Low final prediction confidence indicates potential label errors."
+  },
+  {
+   "expression": "region_disagree_mean",
+   "hypothesis": "Region-level disagreement reflects collective label reliability."
+  },
+  {
+   "expression": "disagree_early + disagree_late",
+   "hypothesis": "Combined early and late disagreement captures multi-phase learning patterns."
+  },
+  {
+   "expression": "log1p(touching_cell_area)",
+   "hypothesis": "Large adjacent cells increase boundary mislabeling probability."
+  },
+  {
+   "expression": "1 - bbox_fill",
+   "hypothesis": "Poorly filled bounding boxes indicate irregular, likely incorrect labels."
+  },
+  {
+   "expression": "n_pred_classes",
+   "hypothesis": "Regions with multiple predicted classes are more likely to contain errors."
+  },
+  {
+   "expression": "zscore(disagree_max)",
+   "hypothesis": "Normalized maximum disagreement highlights outliers in the pool."
+  },
+  {
+   "expression": "disagree_max * (1 - pred_persistence)",
+   "hypothesis": "High disagreement combined with unstable predictions indicates noise."
+  },
+  {
+   "expression": "frac_disagree",
+   "hypothesis": "Fraction of epochs with disagreement directly correlates with label noise."
+  },
+  {
+   "expression": "disagree_max * (1 - neighbor_pred_agreement)",
+   "hypothesis": "Disagreement amplified by local neighborhood disagreement highlights errors."
+  },
+  {
+   "expression": "rank(disagree_max)",
+   "hypothesis": "Percentile ranking of maximum disagreement prioritizes extreme cases."
+  }
+ ]
+}

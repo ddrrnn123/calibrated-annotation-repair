@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "annotation-repair"
+version = "0.1.0"
+description = "Calibrated iterative annotation repair for cell segmentation (MIDL 2027)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pillow>=9.0"]
+
+[project.optional-dependencies]
+llm = ["vllm>=0.10", "transformers"]
+figures = ["matplotlib>=3.7"]
+data = ["opencv-python", "scikit-image"]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["annotation_repair"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_adding",
+ "round": 5,
+ "direction": "c2bg",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "disagree_mean",
+   "hypothesis": "Higher disagreement during training indicates the model was uncertain, suggesting a higher chance of mislabeling."
+  },
+  {
+   "expression": "disagree_mean * p_pred",
+   "hypothesis": "Confident model predictions that disagree with the label (high p_pred and high disagree_mean) suggest the label is incorrect."
+  },
+  {
+   "expression": "1 - purity",
+   "hypothesis": "Regions with low purity (mixed predicted classes) are more likely to contain errors."
+  },
+  {
+   "expression": "1 / (log_area + 1)",
+   "hypothesis": "Smaller regions are more likely to be noise or errors, so inverse log area emphasizes them."
+  },
+  {
+   "expression": "local_flag_density",
+   "hypothesis": "High local candidate density indicates clusters of potential errors."
+  },
+  {
+   "expression": "1 - neighbor_pred_agreement",
+   "hypothesis": "Low neighbor prediction agreement suggests the pixel is an outlier and likely mislabeled."
+  },
+  {
+   "expression": "memorization",
+   "hypothesis": "Higher memorization indicates the model overfit to the noisy label, making it less reliable."
+  },
+  {
+   "expression": "1 / (dist_label_edge + 1)",
+   "hypothesis": "Pixels near labeled edges are more likely to be boundary errors."
+  },
+  {
+   "expression": "n_pred_classes",
+   "hypothesis": "Regions with multiple predicted classes are more likely to be mislabeled."
+  },
+  {
+   "expression": "1 - pred_persistence",
+   "hypothesis": "Low prediction persistence across training suggests unstable learning and potential noise."
+  },
+  {
+   "expression": "local_disagree_mean",
+   "hypothesis": "High local disagreement in the 5x5 window indicates error-prone regions."
+  },
+  {
+   "expression": "frac_disagree",
+   "hypothesis": "A higher fraction of training epochs with disagreement suggests persistent model uncertainty."
+  },
+  {
+   "expression": "combo_early_max_mem",
+   "hypothesis": "Early training disagreement combined with memorization highlights noisy pixels."
+  },
+  {
+   "expression": "combo_early_persist * disagree_early",
+   "hypothesis": "Early prediction persistence multiplied by early disagreement captures unstable learning patterns."
+  },
+  {
+   "expression": "touching_cell_area * (1 - purity)",
+   "hypothesis": "Large regions with low purity suggest inconsistent labeling, indicating errors."
+  },
+  {
+   "expression": "aspect",
+   "hypothesis": "Elongated regions (high aspect ratio) are non-physical and more likely to be errors."
+  },
+  {
+   "expression": "1 - bbox_fill",
+   "hypothesis": "Sparse regions within their bounding box are more likely to be mislabeled."
+  },
+  {
+   "expression": "disagree_max",
+   "hypothesis": "Maximum disagreement across epochs indicates persistent model uncertainty."
+  },
+  {
+   "expression": "disagree_early - disagree_late",
+   "hypothesis": "Early disagreement exceeding late disagreement suggests the model corrected itself, implying the label was wrong."
+  },
+  {
+   "expression": "final_disagree",
+   "hypothesis": "Final epoch disagreement directly reflects the model's confidence in the label's correctness."
+  },
+  {
+   "expression": "disagree_mean + disagree_max",
+   "hypothesis": "Combining mean and max disagreement emphasizes both consistent and peak uncertainty."
+  },
+  {
+   "expression": "disagree_mean * (1 - p_pred)",
+   "hypothesis": "High disagreement paired with low model confidence in its prediction suggests label noise."
+  },
+  {
+   "expression": "combo_mean_persist",
+   "hypothesis": "Persistent mean disagreement across training highlights stable noise patterns."
+  },
+  {
+   "expression": "combo_late_persist * disagree_late",
+   "hypothesis": "Late-stage prediction persistence multiplied by late disagreement captures final learning instability."
+  }
+ ]
+}

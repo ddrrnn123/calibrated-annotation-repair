@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_edgenoise_mix",
+ "round": 3,
+ "direction": "c2bg",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "zscore(disagree_mean)",
+   "hypothesis": "Pixels with higher normalized disagreement across training epochs are more likely to be mislabeled."
+  },
+  {
+   "expression": "disagree_late - disagree_early",
+   "hypothesis": "Pixels where disagreement increases in later training stages are more likely to be mislabeled."
+  },
+  {
+   "expression": "-memorization",
+   "hypothesis": "Pixels with lower memorization (more negative) are less likely to have been memorized as noisy labels."
+  },
+  {
+   "expression": "1 - pred_persistence",
+   "hypothesis": "Pixels with less persistent predictions across training are more likely to be mislabeled."
+  },
+  {
+   "expression": "1 - purity",
+   "hypothesis": "Regions with lower class purity (mixed predictions) are more likely to contain mislabeled pixels."
+  },
+  {
+   "expression": "dist_label_edge",
+   "hypothesis": "Pixels farther from labeled edges may lie in ambiguous regions prone to mislabeling."
+  },
+  {
+   "expression": "local_flag_density",
+   "hypothesis": "Pixels in dense candidate regions are more likely to be part of a mislabeled cluster."
+  },
+  {
+   "expression": "1 - p_pred",
+   "hypothesis": "Pixels with lower final prediction confidence for their assigned class are more likely to be mislabeled."
+  },
+  {
+   "expression": "disagree_mean - memorization",
+   "hypothesis": "Combining disagreement and low memorization highlights pixels where the model actively corrected noisy labels."
+  },
+  {
+   "expression": "1 - bbox_fill",
+   "hypothesis": "Irregularly shaped regions (low bounding-box fill) are more likely to contain mislabeled pixels."
+  },
+  {
+   "expression": "n_pred_classes",
+   "hypothesis": "Regions with more distinct predicted classes are more likely to contain conflicting, mislabeled pixels."
+  },
+  {
+   "expression": "1 - neighbor_pred_agreement",
+   "hypothesis": "Pixels with low neighbor agreement are likely outliers or mislabeled."
+  },
+  {
+   "expression": "log1p(touching_cell_area)",
+   "hypothesis": "Small connected cells are more likely to be false positives and thus mislabeled."
+  },
+  {
+   "expression": "disagree_mean * (1 - pred_persistence)",
+   "hypothesis": "Pixels with high disagreement and unstable predictions are more likely to be mislabeled."
+  },
+  {
+   "expression": "local_disagree_mean",
+   "hypothesis": "Pixels in locally high-disagreement neighborhoods are more likely to be mislabeled."
+  },
+  {
+   "expression": "(disagree_max + disagree_early) / 2",
+   "hypothesis": "A blend of maximum and early disagreement captures persistent mislabeling signals."
+  },
+  {
+   "expression": "zscore(disagree_max)",
+   "hypothesis": "Pixels with extreme maximum disagreement (normalized) are more likely to be mislabeled."
+  },
+  {
+   "expression": "rank(disagree_max)",
+   "hypothesis": "Top-ranked pixels by maximum disagreement are prioritized for correction."
+  },
+  {
+   "expression": "(1 - purity) * log_area",
+   "hypothesis": "Small regions with low purity are more likely to be noisy mislabelings."
+  },
+  {
+   "expression": "dist_label_edge * local_flag_density",
+   "hypothesis": "Pixels far from edges in dense candidate areas may represent extended mislabeling."
+  },
+  {
+   "expression": "-memorization * (1 - pred_persistence)",
+   "hypothesis": "Low memorization combined with unstable predictions highlights uncertain mislabelings."
+  },
+  {
+   "expression": "disagree_early - disagree_late",
+   "hypothesis": "Pixels where early disagreement exceeds late disagreement may have been corrected by training."
+  },
+  {
+   "expression": "(1 - bbox_fill) * aspect",
+   "hypothesis": "Irregularly shaped regions with high aspect ratios are more likely to be mislabeled."
+  },
+  {
+   "expression": "(final_disagree + disagree_mean) / 2",
+   "hypothesis": "A combination of final and average disagreement captures consistent mislabeling signals."
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_expansion",
+ "round": 7,
+ "direction": "c2bg",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "disagree_max",
+   "hypothesis": "Pixels with high maximum disagreement across training epochs are more likely to be mislabeled."
+  },
+  {
+   "expression": "disagree_early",
+   "hypothesis": "Early disagreement indicates noise."
+  },
+  {
+   "expression": "disagree_late",
+   "hypothesis": "Late disagreement might reflect model correction."
+  },
+  {
+   "expression": "-memorization",
+   "hypothesis": "Negative memorization suggests noise."
+  },
+  {
+   "expression": "frac_disagree",
+   "hypothesis": "High fraction of disagreement over epochs."
+  },
+  {
+   "expression": "1 - pred_persistence",
+   "hypothesis": "Low prediction persistence implies uncertain labels."
+  },
+  {
+   "expression": "1 / (area + 1)",
+   "hypothesis": "Small regions are more likely to be errors."
+  },
+  {
+   "expression": "1 - purity",
+   "hypothesis": "Impure regions with mixed predictions are noisy."
+  },
+  {
+   "expression": "n_pred_classes",
+   "hypothesis": "Regions with multiple predicted classes are error-prone."
+  },
+  {
+   "expression": "1 - neighbor_pred_agreement",
+   "hypothesis": "Low neighbor agreement suggests incorrect labeling."
+  },
+  {
+   "expression": "local_disagree_mean",
+   "hypothesis": "High local disagreement in 5x5 window."
+  },
+  {
+   "expression": "local_flag_density",
+   "hypothesis": "High local flag density indicates cluster of errors."
+  },
+  {
+   "expression": "1 / (dist_label_edge + 1)",
+   "hypothesis": "Proximity to label edges increases error likelihood."
+  },
+  {
+   "expression": "1 / (touching_cell_area + 1)",
+   "hypothesis": "Small touching cell area suggests noise."
+  },
+  {
+   "expression": "1 - p_pred",
+   "hypothesis": "Low final prediction probability implies incorrect class."
+  },
+  {
+   "expression": "disagree_max * (1 - purity)",
+   "hypothesis": "Combine disagreement and impurity."
+  },
+  {
+   "expression": "combo_early_max",
+   "hypothesis": "Early max combination signal."
+  },
+  {
+   "expression": "combo_mean_persist",
+   "hypothesis": "Mean persistence combination."
+  },
+  {
+   "expression": "combo_late_persist",
+   "hypothesis": "Late persistence combination."
+  },
+  {
+   "expression": "disagree_mean - memorization",
+   "hypothesis": "Disagreement minus memorization."
+  },
+  {
+   "expression": "1 / (log_area + 1)",
+   "hypothesis": "Small regions via log area."
+  },
+  {
+   "expression": "1 - bbox_fill",
+   "hypothesis": "Irregular shape via bounding box fill."
+  },
+  {
+   "expression": "aspect",
+   "hypothesis": "High aspect ratio as irregular."
+  },
+  {
+   "expression": "final_disagree * (1 - p_pred)",
+   "hypothesis": "Combine final disagreement and low probability."
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_expansion",
+ "round": 9,
+ "direction": "c2bg",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "disagree_max",
+   "hypothesis": "Pixels with higher peak disagreement during training are more likely mislabeled."
+  },
+  {
+   "expression": "-memorization",
+   "hypothesis": "Lower memorization indicates the model did not internalize the noisy label, suggesting it is incorrect."
+  },
+  {
+   "expression": "(1 - purity) * disagree_mean",
+   "hypothesis": "Low region purity combined with high average disagreement suggests label inconsistency."
+  },
+  {
+   "expression": "local_disagree_mean * local_flag_density",
+   "hypothesis": "High local disagreement and candidate density indicate clustered errors."
+  },
+  {
+   "expression": "where(p_pred < 0.5, disagree_max, 0)",
+   "hypothesis": "Only prioritize pixels where the model's final prediction is uncertain."
+  },
+  {
+   "expression": "(disagree_early - disagree_late)",
+   "hypothesis": "Early disagreement exceeding late disagreement implies the model corrected itself, suggesting noisy labels."
+  },
+  {
+   "expression": "log1p(area) * (1 - bbox_fill)",
+   "hypothesis": "Small, irregularly shaped regions are more likely to be noisy fragments."
+  },
+  {
+   "expression": "sqrt(dist_label_edge) * (1 - neighbor_pred_agreement)",
+   "hypothesis": "Pixels near edges with disagreeing neighbors are more likely mislabeled."
+  },
+  {
+   "expression": "zscore(final_disagree)",
+   "hypothesis": "Standardized final disagreement highlights outliers in training dynamics."
+  },
+  {
+   "expression": "rank(disagree_max)",
+   "hypothesis": "Percentile-ranked peak disagreement prioritizes top candidates globally."
+  },
+  {
+   "expression": "disagree_max * (1 - pred_persistence)",
+   "hypothesis": "High disagreement with low prediction persistence indicates unstable noisy labels."
+  },
+  {
+   "expression": "(n_pred_classes > 2) * disagree_mean",
+   "hypothesis": "Regions with multiple predicted classes and high disagreement are likely mislabeled."
+  },
+  {
+   "expression": "combo_early_max * combo_late_persist",
+   "hypothesis": "Combining early disagreement and late persistence captures phase-specific noise patterns."
+  },
+  {
+   "expression": "(touching_cell_area < 100) * local_disagree_mean",
+   "hypothesis": "Small cells with high local disagreement are likely spurious."
+  },
+  {
+   "expression": "(1 - purity) * log1p(area)",
+   "hypothesis": "Impure regions with small area are more likely to be noisy artifacts."
+  },
+  {
+   "expression": "(frac_disagree > 0.5) * disagree_max",
+   "hypothesis": "Pixels where over half training epochs disagreed with the label are prioritized."
+  },
+  {
+   "expression": "(disagree_max - disagree_mean)",
+   "hypothesis": "Large discrepancies between max and mean disagreement highlight extreme outliers."
+  },
+  {
+   "expression": "(1 - neighbor_pred_agreement) * disagree_max",
+   "hypothesis": "Pixels with disagreeing neighbors and high disagreement are likely boundary errors."
+  },
+  {
+   "expression": "(dist_label_edge < 2) * (1 - purity)",
+   "hypothesis": "Pixels near edges in impure regions are more likely mislabeled."
+  },
+  {
+   "expression": "(p_pred < 0.7) * disagree_max",
+   "hypothesis": "Low-confidence predictions combined with high disagreement indicate potential errors."
+  },
+  {
+   "expression": "(memorization < -0.1) * disagree_max",
+   "hypothesis": "Strongly negative memorization with high disagreement suggests unlearned noisy labels."
+  },
+  {
+   "expression": "(log_area < 4) * (1 - bbox_fill)",
+   "hypothesis": "Tiny, sparsely filled regions are more likely to be noisy fragments."
+  },
+  {
+   "expression": "(aspect > 2) * disagree_mean",
+   "hypothesis": "Elongated regions with average disagreement are likely artifacts."
+  },
+  {
+   "expression": "(combo_early_max - combo_late_persist)",
+   "hypothesis": "Differences between early and late combo signals highlight phase-specific noise."
+  }
+ ]
+}

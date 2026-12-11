@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_adding",
+ "round": 10,
+ "direction": "c2bg",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "disagree_max",
+   "hypothesis": "Pixels with maximum disagreement during training are more likely mislabeled."
+  },
+  {
+   "expression": "disagree_early",
+   "hypothesis": "Early training disagreement indicates persistent label uncertainty."
+  },
+  {
+   "expression": "-memorization",
+   "hypothesis": "Lower memorization suggests the model did not internalize noisy labels."
+  },
+  {
+   "expression": "1 - pred_persistence",
+   "hypothesis": "Inconsistent predictions across epochs imply label noise."
+  },
+  {
+   "expression": "1 / area",
+   "hypothesis": "Smaller regions are more likely to be spurious noise."
+  },
+  {
+   "expression": "local_flag_density",
+   "hypothesis": "Dense candidate clusters correlate with label errors."
+  },
+  {
+   "expression": "1 / dist_label_edge",
+   "hypothesis": "Proximity to label edges indicates boundary uncertainty."
+  },
+  {
+   "expression": "1 / touching_cell_area",
+   "hypothesis": "Pixels attached to large cells are more likely correct."
+  },
+  {
+   "expression": "disagree_max * (1 - pred_persistence)",
+   "hypothesis": "Combines high disagreement with unstable predictions."
+  },
+  {
+   "expression": "zscore(disagree_max)",
+   "hypothesis": "Normalized disagreement highlights outliers in training dynamics."
+  },
+  {
+   "expression": "disagree_max + (-memorization)",
+   "hypothesis": "Joint signal of disagreement and anti-memorization."
+  },
+  {
+   "expression": "1 / log1p(area)",
+   "hypothesis": "Log-transformed small regions are more suspicious."
+  },
+  {
+   "expression": "n_pred_classes",
+   "hypothesis": "Multiple classes in a region suggest label corruption."
+  },
+  {
+   "expression": "1 - neighbor_pred_agreement",
+   "hypothesis": "Low neighbor agreement implies local inconsistency."
+  },
+  {
+   "expression": "1 - p_pred",
+   "hypothesis": "Low final prediction confidence suggests mislabeling."
+  },
+  {
+   "expression": "disagree_max + disagree_late",
+   "hypothesis": "Combined early and late disagreement signals."
+  },
+  {
+   "expression": "rank(disagree_mean)",
+   "hypothesis": "Percentile ranking of disagreement magnitude."
+  },
+  {
+   "expression": "local_disagree_mean * local_flag_density",
+   "hypothesis": "Local disagreement intensity within candidate clusters."
+  },
+  {
+   "expression": "1 / aspect",
+   "hypothesis": "Abnormal aspect ratios correlate with incorrect shapes."
+  },
+  {
+   "expression": "1 - bbox_fill",
+   "hypothesis": "Poorly filled bounding boxes indicate irregular shapes."
+  },
+  {
+   "expression": "zscore(disagree_early)",
+   "hypothesis": "Normalized early disagreement highlights anomalies."
+  },
+  {
+   "expression": "(1 - purity) * area",
+   "hypothesis": "Small regions with impure class distributions are noisy."
+  },
+  {
+   "expression": "(1 - p_pred) * dist_label_edge",
+   "hypothesis": "Low-confidence pixels far from edges are suspicious."
+  },
+  {
+   "expression": "combo_early_max_mem",
+   "hypothesis": "Early max disagreement combined with memorization patterns."
+  }
+ ]
+}

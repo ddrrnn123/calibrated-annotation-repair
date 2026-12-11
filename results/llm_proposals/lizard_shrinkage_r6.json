@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_shrinkage",
+ "round": 6,
+ "direction": "bg2c",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "final_disagree",
+   "hypothesis": "Pixels where the model's final prediction strongly disagrees with the noisy label are more likely to be mislabelled."
+  },
+  {
+   "expression": "disagree_early * (1 - clip(memorization, 0, 1))",
+   "hypothesis": "Early disagreement combined with low memorization suggests the model initially rejected the noisy label."
+  },
+  {
+   "expression": "pred_persistence * (1 - p_pred)",
+   "hypothesis": "Persistent predictions that contradict low confidence indicate potential label errors."
+  },
+  {
+   "expression": "(1 / area) * (1 - purity)",
+   "hypothesis": "Small, impure regions are more likely to be spurious label artifacts."
+  },
+  {
+   "expression": "dist_label_edge",
+   "hypothesis": "Pixels far from labeled edges are more likely to be incorrectly placed."
+  },
+  {
+   "expression": "local_flag_density",
+   "hypothesis": "High local density of candidate pixels suggests clustered label errors."
+  },
+  {
+   "expression": "disagree_max + disagree_mean",
+   "hypothesis": "Combined peak and average disagreement across training indicates strong label conflict."
+  },
+  {
+   "expression": "-memorization * disagree_early",
+   "hypothesis": "Negative memorization with early disagreement highlights labels the model actively rejected."
+  },
+  {
+   "expression": "1 - p_pred",
+   "hypothesis": "Low final prediction confidence suggests the model doubts the noisy label."
+  },
+  {
+   "expression": "1 - bbox_fill",
+   "hypothesis": "Irregularly shaped regions are more likely to be mislabelled fragments."
+  },
+  {
+   "expression": "1 - neighbor_pred_agreement",
+   "hypothesis": "Pixels with dissimilar neighbors are more likely to be mislabelled outliers."
+  },
+  {
+   "expression": "local_disagree_mean",
+   "hypothesis": "Local clusters of disagreement indicate potential label errors."
+  },
+  {
+   "expression": "disagree_mean * log1p(area)",
+   "hypothesis": "Larger regions with sustained disagreement are more likely to be incorrect."
+  },
+  {
+   "expression": "touching_cell_area / area",
+   "hypothesis": "Regions disproportionately small relative to adjacent cells suggest fragmentation errors."
+  },
+  {
+   "expression": "zscore(final_disagree) + zscore(region_disagree_mean)",
+   "hypothesis": "Z-score normalization highlights pixels with extreme disagreement relative to their context."
+  },
+  {
+   "expression": "rank(disagree_max)",
+   "hypothesis": "Top-ranked pixels by maximum disagreement are prioritized for correction."
+  },
+  {
+   "expression": "disagree_late - disagree_early",
+   "hypothesis": "Increasing disagreement over training suggests labels the model progressively rejected."
+  },
+  {
+   "expression": "memorization * disagree_early",
+   "hypothesis": "Early disagreement with subsequent memorization indicates forced label conformity."
+  },
+  {
+   "expression": "p_pred * purity",
+   "hypothesis": "High confidence and class purity suggest reliable labels, so lower scores prioritize uncertain/impure regions."
+  },
+  {
+   "expression": "local_disagree_mean - region_disagree_mean",
+   "hypothesis": "Pixels with higher local disagreement than their region are potential error hotspots."
+  },
+  {
+   "expression": "dist_label_edge * (1 - p_pred)",
+   "hypothesis": "Distant pixels with low confidence are likely mislabelled extensions."
+  },
+  {
+   "expression": "area * (1 - purity)",
+   "hypothesis": "Large impure regions are more likely to contain mixed label errors."
+  },
+  {
+   "expression": "combo_early_max_mem",
+   "hypothesis": "Early maximum disagreement combined with memorization captures transient label conflicts."
+  },
+  {
+   "expression": "combo_late_persist",
+   "hypothesis": "Late-stage prediction persistence indicates labels the model ultimately trusted (so lower scores prioritize these for correction)."
+  }
+ ]
+}

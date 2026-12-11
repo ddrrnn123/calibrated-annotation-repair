@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_missing",
+ "round": 7,
+ "direction": "bg2c",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "disagree_mean",
+   "hypothesis": "Pixels with higher average disagreement across training epochs are more likely to be mislabeled."
+  },
+  {
+   "expression": "disagree_early",
+   "hypothesis": "Early training disagreement indicates the model quickly identified noisy labels."
+  },
+  {
+   "expression": "disagree_late",
+   "hypothesis": "Late-stage disagreement suggests the model corrected itself, making the original label unreliable."
+  },
+  {
+   "expression": "disagree_max",
+   "hypothesis": "Peak disagreement during training highlights pixels where the model strongly contradicted the noisy label."
+  },
+  {
+   "expression": "-memorization",
+   "hypothesis": "Lower memorization values indicate the model did not overfit to the noisy label, suggesting potential mislabeling."
+  },
+  {
+   "expression": "frac_disagree",
+   "hypothesis": "Pixels where the model frequently disagreed with the label across training epochs are more likely to be mislabeled."
+  },
+  {
+   "expression": "pred_persistence",
+   "hypothesis": "High prediction persistence indicates the model consistently predicted against the noisy label, suggesting mislabeling."
+  },
+  {
+   "expression": "-log_area",
+   "hypothesis": "Smaller regions are more likely to be spurious noise and thus mislabeled."
+  },
+  {
+   "expression": "-bbox_fill",
+   "hypothesis": "Regions with low fill ratio in their bounding box are irregularly shaped and more likely to be mislabeled."
+  },
+  {
+   "expression": "aspect",
+   "hypothesis": "High aspect ratios indicate elongated or irregular shapes, which are less typical for correctly labeled cells."
+  },
+  {
+   "expression": "-purity",
+   "hypothesis": "Regions with low purity (mixed predicted classes) are more likely to contain mislabeled pixels."
+  },
+  {
+   "expression": "local_flag_density",
+   "hypothesis": "High local density of candidate pixels suggests clusters of potential mislabeling."
+  },
+  {
+   "expression": "-neighbor_pred_agreement",
+   "hypothesis": "Low neighbor agreement in predicted classes indicates local inconsistency, suggesting mislabeling."
+  },
+  {
+   "expression": "p_pred",
+   "hypothesis": "High final prediction probability for the model's class suggests confidence in correcting the noisy label."
+  },
+  {
+   "expression": "region_disagree_mean",
+   "hypothesis": "Regions with high average disagreement are more likely to contain mislabeled pixels."
+  },
+  {
+   "expression": "-dist_label_edge",
+   "hypothesis": "Pixels close to labeled cell edges are more likely to be mislabeled due to boundary ambiguity."
+  },
+  {
+   "expression": "touching_cell_area",
+   "hypothesis": "Background pixels near large labeled cells are more likely to be part of those cells and thus mislabeled."
+  },
+  {
+   "expression": "disagree_mean - memorization",
+   "hypothesis": "Combining high disagreement with low memorization highlights pixels where the model consistently contradicted but didn't overfit to the noisy label."
+  },
+  {
+   "expression": "combo_early_max",
+   "hypothesis": "Early maximum disagreement combined with other factors indicates early detection of noisy labels."
+  },
+  {
+   "expression": "combo_mean_persist",
+   "hypothesis": "High average disagreement combined with persistent predictions suggests reliable correction candidates."
+  },
+  {
+   "expression": "combo_late_persist",
+   "hypothesis": "Late-stage persistent predictions against the label indicate corrected noisy labels."
+  },
+  {
+   "expression": "zscore(disagree_mean)",
+   "hypothesis": "Normalizing disagreement by its distribution highlights outliers more likely to be mislabeled."
+  },
+  {
+   "expression": "rank(disagree_mean)",
+   "hypothesis": "Percentile ranking of disagreement scores prioritizes the most discrepant pixels."
+  },
+  {
+   "expression": "disagree_mean + disagree_max",
+   "hypothesis": "Combining average and peak disagreement captures both consistent and extreme cases of model-label conflict."
+  }
+ ]
+}

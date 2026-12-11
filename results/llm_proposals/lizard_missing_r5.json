@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_missing",
+ "round": 5,
+ "direction": "bg2c",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "final_disagree",
+   "hypothesis": "Pixels where the model's final prediction strongly disagrees with the noisy label are more likely to be mislabeled."
+  },
+  {
+   "expression": "disagree_mean",
+   "hypothesis": "Pixels with consistently high disagreement across training epochs are more likely to be mislabeled."
+  },
+  {
+   "expression": "disagree_max",
+   "hypothesis": "The maximum disagreement during training highlights pixels where the model strongly opposed the label at some point."
+  },
+  {
+   "expression": "disagree_early",
+   "hypothesis": "Early disagreement may indicate initial learning conflicts with the noisy label."
+  },
+  {
+   "expression": "disagree_late",
+   "hypothesis": "Late-stage disagreement could reflect the model's refined understanding conflicting with the label."
+  },
+  {
+   "expression": "-memorization",
+   "hypothesis": "Lower (more negative) memorization implies the model didn't memorize the noisy label, suggesting it might be incorrect."
+  },
+  {
+   "expression": "frac_disagree",
+   "hypothesis": "A higher fraction of training epochs with disagreement indicates persistent uncertainty about the label."
+  },
+  {
+   "expression": "pred_persistence",
+   "hypothesis": "High persistence of the predicted class over time suggests confidence in a different label."
+  },
+  {
+   "expression": "combo_early_max_mem",
+   "hypothesis": "Combines early maximum disagreement with memorization to capture conflicting signals."
+  },
+  {
+   "expression": "combo_early_max",
+   "hypothesis": "Early maximum disagreement combined with other factors indicates potential mislabeling."
+  },
+  {
+   "expression": "combo_mean_persist",
+   "hypothesis": "Average disagreement combined with persistence highlights persistent conflicts."
+  },
+  {
+   "expression": "combo_early_persist",
+   "hypothesis": "Early disagreement and persistence suggest the model's evolving confidence against the label."
+  },
+  {
+   "expression": "combo_late_persist",
+   "hypothesis": "Late disagreement and persistence indicate refined model confidence conflicting with the label."
+  },
+  {
+   "expression": "-log_area",
+   "hypothesis": "Smaller regions are more likely to be spurious or mislabeled."
+  },
+  {
+   "expression": "-bbox_fill",
+   "hypothesis": "Regions with low fill ratio are irregular and possibly incorrect."
+  },
+  {
+   "expression": "aspect",
+   "hypothesis": "High aspect ratio indicates elongated shapes, which might be artifacts or mislabeled."
+  },
+  {
+   "expression": "1 - purity",
+   "hypothesis": "Lower purity in the region suggests mixed or incorrect labels."
+  },
+  {
+   "expression": "n_pred_classes",
+   "hypothesis": "More distinct predicted classes in a region imply label noise or ambiguity."
+  },
+  {
+   "expression": "-dist_label_edge",
+   "hypothesis": "Proximity to labeled edges may indicate boundary errors or mislabeling."
+  },
+  {
+   "expression": "-touching_cell_area",
+   "hypothesis": "Smaller associated cell areas are more likely to be noise or fragmented labels."
+  },
+  {
+   "expression": "local_flag_density",
+   "hypothesis": "High local density of candidate pixels suggests clusters of potential errors."
+  },
+  {
+   "expression": "local_disagree_mean",
+   "hypothesis": "Local clusters of high disagreement are more likely to contain mislabeled pixels."
+  },
+  {
+   "expression": "1 - neighbor_pred_agreement",
+   "hypothesis": "Low agreement with neighbors implies inconsistency, possibly due to mislabeling."
+  },
+  {
+   "expression": "p_pred",
+   "hypothesis": "High predicted probability for the model's class suggests confidence that the current label is wrong."
+  }
+ ]
+}

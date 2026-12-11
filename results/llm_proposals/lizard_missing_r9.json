@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_missing",
+ "round": 9,
+ "direction": "bg2c",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "final_disagree * (1 - pred_persistence)",
+   "hypothesis": "Pixels where the model's final disagreement is high and prediction persistence is low are more likely mislabeled."
+  },
+  {
+   "expression": "disagree_mean + disagree_max",
+   "hypothesis": "Combined early and late disagreement across training epochs indicates higher mislabeling probability."
+  },
+  {
+   "expression": "memorization < -0.2 ? -memorization : 0",
+   "hypothesis": "Negative memorization suggests the model memorized a noisy label, making correction beneficial."
+  },
+  {
+   "expression": "frac_disagree * (1 - purity)",
+   "hypothesis": "Pixels with frequent disagreement and low regional class purity are more likely to be mislabeled."
+  },
+  {
+   "expression": "log1p(area) * (1 - bbox_fill)",
+   "hypothesis": "Irregularly shaped regions with abnormal sizes are more likely to contain labeling errors."
+  },
+  {
+   "expression": "local_flag_density * local_disagree_mean",
+   "hypothesis": "Clusters of candidates with high local disagreement indicate potential mislabeled regions."
+  },
+  {
+   "expression": "dist_label_edge < 3 ? 1 : 0",
+   "hypothesis": "Pixels near labeled edges are more likely to have ambiguous or incorrect labels."
+  },
+  {
+   "expression": "disagree_early * disagree_late",
+   "hypothesis": "Consistent disagreement across training phases increases mislabeling likelihood."
+  },
+  {
+   "expression": "combo_early_max - combo_late_persist",
+   "hypothesis": "Early prediction confidence conflicting with late persistence suggests label noise."
+  },
+  {
+   "expression": "1 - p_pred",
+   "hypothesis": "Low final prediction probability indicates model uncertainty and potential mislabeling."
+  },
+  {
+   "expression": "neighbor_pred_agreement < 0.6 ? 1 - neighbor_pred_agreement : 0",
+   "hypothesis": "Pixels with low neighbor class agreement are more likely to be mislabeled."
+  },
+  {
+   "expression": "touching_cell_area / area",
+   "hypothesis": "Disproportionate relationship between region size and adjacent cell size suggests labeling errors."
+  },
+  {
+   "expression": "aspect > 3 ? aspect : 0",
+   "hypothesis": "Extremely elongated regions are more likely to contain incorrect labels."
+  },
+  {
+   "expression": "n_pred_classes > 1 ? 1 : 0",
+   "hypothesis": "Regions with multiple predicted classes indicate ambiguous or incorrect labeling."
+  },
+  {
+   "expression": "zscore(final_disagree) * zscore(memorization)",
+   "hypothesis": "Jointly anomalous disagreement and memorization patterns indicate potential mislabels."
+  },
+  {
+   "expression": "rank(final_disagree) * rank(1 - pred_persistence)",
+   "hypothesis": "Combined percentile ranks of disagreement and prediction instability highlight likely errors."
+  },
+  {
+   "expression": "disagree_mean * (1 - neighbor_pred_agreement)",
+   "hypothesis": "Disagreement combined with neighbor class inconsistency increases mislabeling probability."
+  },
+  {
+   "expression": "clip(log_area, 0, 5) * (1 - purity)",
+   "hypothesis": "Small regions with low class purity are more likely to be mislabeled noise."
+  },
+  {
+   "expression": "local_disagree_mean * (1 - bbox_fill)",
+   "hypothesis": "Local disagreement in poorly filled bounding boxes indicates labeling irregularities."
+  },
+  {
+   "expression": "where(p_pred < 0.7, disagree_max, 0)",
+   "hypothesis": "Only consider maximum disagreement for pixels with low prediction confidence."
+  },
+  {
+   "expression": "disagree_early - disagree_late",
+   "hypothesis": "Early-to-late disagreement shifts may reveal label correction opportunities."
+  },
+  {
+   "expression": "combo_mean_persist * (1 - frac_disagree)",
+   "hypothesis": "Persistent predictions conflicting with frequent disagreement suggest label errors."
+  },
+  {
+   "expression": "dist_label_edge * (1 - neighbor_pred_agreement)",
+   "hypothesis": "Edge proximity combined with neighbor disagreement increases mislabeling likelihood."
+  },
+  {
+   "expression": "minimum(disagree_mean, disagree_max) * local_flag_density",
+   "hypothesis": "Dense candidate regions with minimal disagreement metrics need correction."
+  }
+ ]
+}

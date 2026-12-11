@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_affine",
+ "round": 1,
+ "direction": "bg2c",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "final_disagree",
+   "hypothesis": "Higher final disagreement indicates the model's prediction diverged from the noisy label, suggesting a mislabel."
+  },
+  {
+   "expression": "disagree_mean",
+   "hypothesis": "Consistent disagreement across training epochs implies the noisy label is incorrect."
+  },
+  {
+   "expression": "disagree_max",
+   "hypothesis": "Peak disagreement at any epoch suggests potential mislabeling."
+  },
+  {
+   "expression": "-memorization",
+   "hypothesis": "Lower memorization (more negative) implies the model did not internalize the noisy label, indicating it might be wrong."
+  },
+  {
+   "expression": "1 - purity",
+   "hypothesis": "Lower purity in the region suggests mixed classes, making the label unreliable."
+  },
+  {
+   "expression": "(disagree_early + disagree_late) / 2",
+   "hypothesis": "Disagreement in both early and late stages indicates persistent model uncertainty about the label."
+  },
+  {
+   "expression": "log1p(area)",
+   "hypothesis": "Smaller regions are more likely to be noise or errors."
+  },
+  {
+   "expression": "1 - bbox_fill",
+   "hypothesis": "Regions that are less filled in their bounding box are irregular and possibly mislabeled."
+  },
+  {
+   "expression": "aspect",
+   "hypothesis": "High aspect ratio regions are less likely to be valid cells."
+  },
+  {
+   "expression": "n_pred_classes",
+   "hypothesis": "More predicted classes in a region indicate inconsistency and potential mislabeling."
+  },
+  {
+   "expression": "region_disagree_mean - disagree_mean",
+   "hypothesis": "If the pixel's disagreement is lower than the region average, it might be correctly labeled while others are not."
+  },
+  {
+   "expression": "dist_label_edge",
+   "hypothesis": "Pixels near the edge of labeled cells are more likely to be mislabeled."
+  },
+  {
+   "expression": "1 / touching_cell_area",
+   "hypothesis": "Smaller touching cell areas suggest small, possibly incorrect labels."
+  },
+  {
+   "expression": "local_flag_density",
+   "hypothesis": "High local candidate density indicates clusters of potential errors."
+  },
+  {
+   "expression": "local_disagree_mean",
+   "hypothesis": "Local clusters of high disagreement are more likely to contain mislabeled pixels."
+  },
+  {
+   "expression": "1 - neighbor_pred_agreement",
+   "hypothesis": "Low neighbor agreement suggests the pixel's class is inconsistent with its surroundings."
+  },
+  {
+   "expression": "1 - p_pred",
+   "hypothesis": "Lower final prediction probability indicates model uncertainty, implying a possible mislabel."
+  },
+  {
+   "expression": "disagree_mean * (1 - purity)",
+   "hypothesis": "Combining high disagreement with low region purity increases the likelihood of mislabeling."
+  },
+  {
+   "expression": "zscore(disagree_mean)",
+   "hypothesis": "Pixels with disagreement scores far from the mean (in either direction) are more likely to be mislabeled."
+  },
+  {
+   "expression": "rank(disagree_mean)",
+   "hypothesis": "Prioritizing pixels with the highest disagreement ranks based on their percentile."
+  },
+  {
+   "expression": "disagree_max - disagree_mean",
+   "hypothesis": "A large gap between max and mean disagreement indicates the pixel is an outlier in disagreement."
+  },
+  {
+   "expression": "(disagree_early * 0.5) + (disagree_late * 0.5)",
+   "hypothesis": "Equal weighting of early and late disagreement captures persistent mislabeling signals."
+  },
+  {
+   "expression": "(1 - bbox_fill) * aspect",
+   "hypothesis": "Combining shape irregularity (low fill and high aspect) increases the chance of mislabeling."
+  },
+  {
+   "expression": "(disagree_mean ** 2) * (1 - purity)",
+   "hypothesis": "Squaring the disagreement emphasizes high values and combines with region purity for a stronger signal."
+  }
+ ]
+}

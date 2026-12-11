@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_missing",
+ "round": 2,
+ "direction": "bg2c",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "disagree_mean",
+   "hypothesis": "Higher mean disagreement across training epochs indicates higher likelihood of mislabeling."
+  },
+  {
+   "expression": "final_disagree",
+   "hypothesis": "Final epoch disagreement is a strong indicator of persistent label noise."
+  },
+  {
+   "expression": "disagree_max",
+   "hypothesis": "Maximum disagreement during training suggests the model strongly contested the noisy label."
+  },
+  {
+   "expression": "disagree_early",
+   "hypothesis": "Early-stage disagreement may reveal initial model uncertainty about incorrect labels."
+  },
+  {
+   "expression": "disagree_late",
+   "hypothesis": "Late-stage disagreement indicates the model failed to correct noisy labels during training."
+  },
+  {
+   "expression": "-memorization",
+   "hypothesis": "Lower (more negative) memorization suggests the model did not internalize the noisy label, implying it was incorrect."
+  },
+  {
+   "expression": "frac_disagree",
+   "hypothesis": "A higher fraction of epochs with disagreement implies the label is more likely to be incorrect."
+  },
+  {
+   "expression": "1 - pred_persistence",
+   "hypothesis": "Lower prediction persistence across training suggests unstable, potentially noisy labels."
+  },
+  {
+   "expression": "combo_early_max_mem",
+   "hypothesis": "Early maximum disagreement combined with memorization patterns highlights noise learned later."
+  },
+  {
+   "expression": "combo_early_max",
+   "hypothesis": "Early maximum disagreement is a strong signal for label noise during initial training phases."
+  },
+  {
+   "expression": "combo_mean_persist",
+   "hypothesis": "Combining mean disagreement and persistence captures noisy patterns effectively."
+  },
+  {
+   "expression": "combo_early_persist",
+   "hypothesis": "Early persistent disagreement suggests initial noise that the model could not resolve."
+  },
+  {
+   "expression": "combo_late_persist",
+   "hypothesis": "Late persistence of disagreement indicates unresolved label noise toward training completion."
+  },
+  {
+   "expression": "1 / area",
+   "hypothesis": "Smaller regions are more likely to represent spurious or fragmented noise."
+  },
+  {
+   "expression": "1 - bbox_fill",
+   "hypothesis": "Regions with irregular shapes (low bounding-box fill) are more likely to be mislabeled."
+  },
+  {
+   "expression": "aspect",
+   "hypothesis": "High aspect ratio regions may indicate unnatural or incorrect label shapes."
+  },
+  {
+   "expression": "where(purity < 1, 1 - purity, 0)",
+   "hypothesis": "Regions with mixed predicted classes (low purity) are more likely to be mislabeled."
+  },
+  {
+   "expression": "n_pred_classes",
+   "hypothesis": "Regions with multiple predicted classes suggest label ambiguity or noise."
+  },
+  {
+   "expression": "1 / dist_label_edge",
+   "hypothesis": "Pixels near labeled edges are more likely to be boundary errors or mislabeled."
+  },
+  {
+   "expression": "1 / touching_cell_area",
+   "hypothesis": "Small connected cell areas are more likely to represent noise or fragmented labels."
+  },
+  {
+   "expression": "local_flag_density",
+   "hypothesis": "High local density of candidate pixels suggests larger clusters of potential label noise."
+  },
+  {
+   "expression": "local_disagree_mean",
+   "hypothesis": "Local clusters of high disagreement indicate potential mislabeled regions."
+  },
+  {
+   "expression": "1 - neighbor_pred_agreement",
+   "hypothesis": "Low agreement with neighbors suggests the pixel is an outlier and likely mislabeled."
+  },
+  {
+   "expression": "1 - p_pred",
+   "hypothesis": "Lower final prediction probability implies the model is uncertain, suggesting potential noise."
+  }
+ ]
+}

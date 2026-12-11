@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_edgenoise_mix",
+ "round": 6,
+ "direction": "c2bg",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "disagree_max",
+   "hypothesis": "Pixels with maximum disagreement across training epochs are more likely mislabeled."
+  },
+  {
+   "expression": "disagree_early",
+   "hypothesis": "Early training disagreement indicates the noisy label is incorrect."
+  },
+  {
+   "expression": "-memorization",
+   "hypothesis": "Negative memorization values suggest the model did not memorize a noisy label."
+  },
+  {
+   "expression": "1 - pred_persistence",
+   "hypothesis": "Low prediction persistence implies the model's confidence in its own prediction contradicts the noisy label."
+  },
+  {
+   "expression": "frac_disagree",
+   "hypothesis": "Higher fraction of epochs with disagreement correlates with mislabeling probability."
+  },
+  {
+   "expression": "1 - purity",
+   "hypothesis": "Regions with mixed predicted classes are more likely to contain mislabeled pixels."
+  },
+  {
+   "expression": "1 / area",
+   "hypothesis": "Small regions are more likely to represent labeling noise."
+  },
+  {
+   "expression": "1 / dist_label_edge",
+   "hypothesis": "Pixels near label edges have higher mislabeling probability."
+  },
+  {
+   "expression": "local_flag_density",
+   "hypothesis": "High local candidate density indicates potential labeling inconsistencies."
+  },
+  {
+   "expression": "local_disagree_mean",
+   "hypothesis": "Local disagreement concentration in 5x5 windows highlights noisy areas."
+  },
+  {
+   "expression": "1 - neighbor_pred_agreement",
+   "hypothesis": "Low neighbor prediction agreement suggests boundary or mislabeling issues."
+  },
+  {
+   "expression": "combo_early_max_mem",
+   "hypothesis": "Early training memorization patterns combined with max disagreement detect label errors."
+  },
+  {
+   "expression": "1 - p_pred",
+   "hypothesis": "Low final prediction probability indicates model uncertainty about the noisy label."
+  },
+  {
+   "expression": "1 / touching_cell_area",
+   "hypothesis": "Pixels in very large labeled cells may be incorrectly assigned."
+  },
+  {
+   "expression": "aspect",
+   "hypothesis": "High aspect ratios suggest irregular shapes more likely to be mislabeled."
+  },
+  {
+   "expression": "1 - bbox_fill",
+   "hypothesis": "Poor bounding box fill indicates irregular region shapes associated with errors."
+  },
+  {
+   "expression": "n_pred_classes",
+   "hypothesis": "Regions with multiple predicted classes are more likely to contain label errors."
+  },
+  {
+   "expression": "zscore(disagree_max)",
+   "hypothesis": "Z-score normalized maximum disagreement highlights statistical outliers likely to be errors."
+  },
+  {
+   "expression": "disagree_max * (1 - purity)",
+   "hypothesis": "Combining high disagreement with impure regions increases error detection power."
+  },
+  {
+   "expression": "rank(final_disagree)",
+   "hypothesis": "Top-ranked final disagreement pixels are most likely to be mislabeled."
+  },
+  {
+   "expression": "disagree_max - memorization",
+   "hypothesis": "Joint consideration of maximum disagreement and memorization improves error detection."
+  },
+  {
+   "expression": "1 / log1p(area)",
+   "hypothesis": "Log-scaled inverse area emphasizes small regions more likely to be noise."
+  },
+  {
+   "expression": "disagree_early + disagree_late",
+   "hypothesis": "Combined early and late disagreement captures persistent label issues."
+  },
+  {
+   "expression": "combo_early_max",
+   "hypothesis": "Early maximum combination signal effectively identifies mislabeled pixels."
+  }
+ ]
+}

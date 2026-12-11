@@ -1,0 +1,2216 @@
+{
+ "variant": "lizard_edgenoise_mix",
+ "round": 10,
+ "direction": "c2bg",
+ "pstar": 0.5849,
+ "n_pool": 6631772,
+ "n_cal": 1600397,
+ "n_train": 5031375,
+ "base_rate_train": 0.4358210230801719,
+ "base_rate_cal": 0.47540454024845086,
+ "llm": [
+  {
+   "expression": "disagree_mean",
+   "valid": true,
+   "cal_precision": 0.5475256185953512,
+   "app_precision": 0.5252674216616515
+  },
+  {
+   "expression": "disagree_early",
+   "valid": true,
+   "cal_precision": 0.49807548112971756,
+   "app_precision": 0.4831398145240471
+  },
+  {
+   "expression": "-memorization",
+   "valid": true,
+   "cal_precision": 0.41605848537865536,
+   "app_precision": 0.372778442494902
+  },
+  {
+   "expression": "1 - pred_persistence",
+   "valid": true,
+   "cal_precision": 0.49222069482629344,
+   "app_precision": 0.4403265108181056
+  },
+  {
+   "expression": "1 - purity",
+   "valid": true,
+   "cal_precision": 0.539265183704074,
+   "app_precision": 0.507071618522155
+  },
+  {
+   "expression": "local_flag_density",
+   "valid": true,
+   "cal_precision": 0.1158897775556111,
+   "app_precision": 0.08415981301352711
+  },
+  {
+   "expression": "1 / dist_label_edge",
+   "valid": true,
+   "cal_precision": 0.5772619345163709,
+   "app_precision": 0.527390099734069
+  },
+  {
+   "expression": "1 / log_area",
+   "valid": true,
+   "cal_precision": 0.5606973256685829,
+   "app_precision": 0.5243750223596707
+  },
+  {
+   "expression": "1 - neighbor_pred_agreement",
+   "valid": true,
+   "cal_precision": 0.5838165458635342,
+   "app_precision": 0.5549312514658007
+  },
+  {
+   "expression": "1 - p_pred",
+   "valid": true,
+   "cal_precision": 0.48259185203699073,
+   "app_precision": 0.44687342240101124
+  },
+  {
+   "expression": "disagree_max - memorization",
+   "valid": true,
+   "cal_precision": 0.4125968507873032,
+   "app_precision": 0.3668417014815021
+  },
+  {
+   "expression": "local_disagree_mean * local_flag_density",
+   "valid": true,
+   "cal_precision": 0.25369907523119223,
+   "app_precision": 0.21689675595959756
+  },
+  {
+   "expression": "1 / sqrt(touching_cell_area)",
+   "valid": true,
+   "cal_precision": 0.15954136465883528,
+   "app_precision": 0.18699243547495917
+  },
+  {
+   "expression": "aspect",
+   "valid": true,
+   "cal_precision": 0.5961697075731067,
+   "app_precision": 0.5367195481160238
+  },
+  {
+   "expression": "frac_disagree",
+   "valid": true,
+   "cal_precision": 0.5954823794051487,
+   "app_precision": 0.5771398701747831
+  },
+  {
+   "expression": "disagree_early - disagree_late",
+   "valid": true,
+   "cal_precision": 0.33714071482129465,
+   "app_precision": 0.31507260433519235
+  },
+  {
+   "expression": "zscore(disagree_mean)",
+   "valid": true,
+   "cal_precision": 0.5475256185953512,
+   "app_precision": 0.5252674216616515
+  },
+  {
+   "expression": "(1 - purity) * log_area",
+   "valid": true,
+   "cal_precision": 0.4806860784803799,
+   "app_precision": 0.4376691881750136
+  },
+  {
+   "expression": "(1 - purity) / dist_label_edge",
+   "valid": true,
+   "cal_precision": 0.6874906273431642,
+   "app_precision": 0.656140064952359
+  },
+  {
+   "expression": "disagree_early - memorization",
+   "valid": true,
+   "cal_precision": 0.523412896775806,
+   "app_precision": 0.4964005898978014
+  },
+  {
+   "expression": "rank(disagree_max)",
+   "valid": true,
+   "cal_precision": 0.4319795051237191,
+   "app_precision": 0.40638154939599075
+  },
+  {
+   "expression": "(1 - neighbor_pred_agreement) * local_disagree_mean",
+   "valid": true,
+   "cal_precision": 0.5802174456385903,
+   "app_precision": 0.5438488049004448
+  },
+  {
+   "expression": "(1 - bbox_fill) * log_area",
+   "valid": true,
+   "cal_precision": 0.4895401149712572,
+   "app_precision": 0.46325063898970065
+  },
+  {
+   "expression": "(1 - p_pred) * region_disagree_mean",
+   "valid": true,
+   "cal_precision": 0.4166020994751312,
+   "app_precision": 0.3892788857132636
+  }
+ ],
+ "blind42": [
+  {
+   "expression": "-dist_label_edge",
+   "valid": true,
+   "cal_precision": 0.5772619345163709,
+   "app_precision": 0.527390099734069
+  },
+  {
+   "expression": "(local_disagree_mean + memorization)",
+   "valid": true,
+   "cal_precision": 0.34793801549612596,
+   "app_precision": 0.3319904280734113
+  },
+  {
+   "expression": "((dist_label_edge + -area) * log1p(disagree_early))",
+   "valid": true,
+   "cal_precision": 0.5447700574856286,
+   "app_precision": 0.5060082919596611
+  },
+  {
+   "expression": "((purity * rank(log_area)) + combo_early_persist)",
+   "valid": true,
+   "cal_precision": 0.4002061984503874,
+   "app_precision": 0.36584197576012945
+  },
+  {
+   "expression": "((local_flag_density - log1p(disagree_late)) * dist_label_edge)",
+   "valid": true,
+   "cal_precision": 0.11414646338415396,
+   "app_precision": 0.08542387973080943
+  },
+  {
+   "expression": "((rank(touching_cell_area) * rank(combo_early_max)) * rank(combo_late_persist))",
+   "valid": true,
+   "cal_precision": 0.6078417895526118,
+   "app_precision": 0.5740353541175582
+  },
+  {
+   "expression": "((dist_label_edge * log1p(combo_early_persist)) + -combo_early_max_mem)",
+   "valid": true,
+   "cal_precision": 0.15165583604098976,
+   "app_precision": 0.12529961958746905
+  },
+  {
+   "expression": "(-disagree_early + combo_early_max_mem)",
+   "valid": true,
+   "cal_precision": 0.3452949262684329,
+   "app_precision": 0.29391339950470846
+  },
+  {
+   "expression": "((combo_early_persist - log1p(purity)) * n_pred_classes)",
+   "valid": true,
+   "cal_precision": 0.5839352661834541,
+   "app_precision": 0.5517710846725948
+  },
+  {
+   "expression": "((log1p(combo_mean_persist) * rank(frac_disagree)) + rank(n_pred_classes))",
+   "valid": true,
+   "cal_precision": 0.48592226943264183,
+   "app_precision": 0.4520350281632475
+  },
+  {
+   "expression": "((touching_cell_area - combo_late_persist) - -region_disagree_mean)",
+   "valid": true,
+   "cal_precision": 0.5324293926518371,
+   "app_precision": 0.5237966522107255
+  },
+  {
+   "expression": "rank(disagree_early)",
+   "valid": true,
+   "cal_precision": 0.49807548112971756,
+   "app_precision": 0.4831398145240471
+  },
+  {
+   "expression": "(-n_pred_classes - local_disagree_mean)",
+   "valid": true,
+   "cal_precision": 0.4775993501624594,
+   "app_precision": 0.44543047831807575
+  },
+  {
+   "expression": "(purity - log1p(disagree_max))",
+   "valid": true,
+   "cal_precision": 0.4925768557860535,
+   "app_precision": 0.4576815903390322
+  },
+  {
+   "expression": "(-final_disagree + -pred_class)",
+   "valid": true,
+   "cal_precision": 0.6414146463384154,
+   "app_precision": 0.5881348655835973
+  },
+  {
+   "expression": "((rank(local_disagree_mean) - log1p(local_flag_density)) - log1p(disagree_mean))",
+   "valid": true,
+   "cal_precision": 0.6555548612846789,
+   "app_precision": 0.6221394527942632
+  },
+  {
+   "expression": "bbox_fill",
+   "valid": true,
+   "cal_precision": 0.5505748562859285,
+   "app_precision": 0.51160119092575
+  },
+  {
+   "expression": "((-purity + rank(combo_early_persist)) + rank(touching_cell_area))",
+   "valid": true,
+   "cal_precision": 0.6119970007498126,
+   "app_precision": 0.5790498829347018
+  },
+  {
+   "expression": "((-region_disagree_mean - region_disagree_mean) * rank(disagree_late))",
+   "valid": true,
+   "cal_precision": 0.44549487628092976,
+   "app_precision": 0.40223358203912246
+  },
+  {
+   "expression": "(log1p(combo_late_persist) + frac_disagree)",
+   "valid": true,
+   "cal_precision": 0.5723006748312922,
+   "app_precision": 0.5480126724675933
+  },
+  {
+   "expression": "(rank(combo_early_max) + combo_early_max)",
+   "valid": true,
+   "cal_precision": 0.4794988752811797,
+   "app_precision": 0.46093517086763475
+  },
+  {
+   "expression": "(neighbor_pred_agreement + combo_late_persist)",
+   "valid": true,
+   "cal_precision": 0.4771182204448888,
+   "app_precision": 0.4648784230171444
+  },
+  {
+   "expression": "touching_cell_area",
+   "valid": true,
+   "cal_precision": 0.532535616095976,
+   "app_precision": 0.5236952883701887
+  },
+  {
+   "expression": "((log1p(combo_late_persist) * disagree_max) + -disagree_max)",
+   "valid": true,
+   "cal_precision": 0.4831542114471382,
+   "app_precision": 0.4452535884787076
+  }
+ ],
+ "blind": [
+  {
+   "seed": 1,
+   "candidates": [
+    {
+     "expression": "(area + final_disagree)",
+     "valid": true,
+     "cal_precision": 0.4427330667333167,
+     "app_precision": 0.39876336114545113
+    },
+    {
+     "expression": "-combo_early_max_mem",
+     "valid": true,
+     "cal_precision": 0.43593476630842287,
+     "app_precision": 0.3982684671004774
+    },
+    {
+     "expression": "-local_flag_density",
+     "valid": true,
+     "cal_precision": 0.5600349912521869,
+     "app_precision": 0.5231189057475285
+    },
+    {
+     "expression": "(rank(log_area) * local_disagree_mean)",
+     "valid": true,
+     "cal_precision": 0.4849037740564859,
+     "app_precision": 0.4409664942818869
+    },
+    {
+     "expression": "((combo_early_max_mem - -disagree_early) - rank(combo_early_max_mem))",
+     "valid": true,
+     "cal_precision": 0.48610972256935764,
+     "app_precision": 0.4711828563932758
+    },
+    {
+     "expression": "((log1p(memorization) + log1p(final_disagree)) * -dist_label_edge)",
+     "valid": true,
+     "cal_precision": 0.41140339915021246,
+     "app_precision": 0.3577646689377467
+    },
+    {
+     "expression": "((p_pred + log1p(pred_persistence)) * rank(log_area))",
+     "valid": true,
+     "cal_precision": 0.45674206448387905,
+     "app_precision": 0.4161025404560975
+    },
+    {
+     "expression": "(rank(area) - combo_early_persist)",
+     "valid": true,
+     "cal_precision": 0.34025243689077733,
+     "app_precision": 0.30728746387670974
+    },
+    {
+     "expression": "(aspect + combo_early_persist)",
+     "valid": true,
+     "cal_precision": 0.6030929767558111,
+     "app_precision": 0.5461980609693563
+    },
+    {
+     "expression": "((rank(combo_late_persist) * combo_late_persist) + purity)",
+     "valid": true,
+     "cal_precision": 0.4091477130717321,
+     "app_precision": 0.3819151008272084
+    },
+    {
+     "expression": "(local_flag_density - n_pred_classes)",
+     "valid": true,
+     "cal_precision": 0.1831979505123719,
+     "app_precision": 0.17740063362337966
+    },
+    {
+     "expression": "disagree_early",
+     "valid": true,
+     "cal_precision": 0.49807548112971756,
+     "app_precision": 0.4831398145240471
+    },
+    {
+     "expression": "n_pred_classes",
+     "valid": true,
+     "cal_precision": 0.4060797300674831,
+     "app_precision": 0.3770297612185921
+    },
+    {
+     "expression": "((memorization * rank(combo_early_max)) * memorization)",
+     "valid": true,
+     "cal_precision": 0.31337165708572856,
+     "app_precision": 0.2945156199690741
+    },
+    {
+     "expression": "((-local_disagree_mean + rank(aspect)) * pred_persistence)",
+     "valid": true,
+     "cal_precision": 0.5518870282429392,
+     "app_precision": 0.48742293366829775
+    },
+    {
+     "expression": "(log1p(local_flag_density) + combo_late_persist)",
+     "valid": true,
+     "cal_precision": 0.3454073981504624,
+     "app_precision": 0.30341775019974637
+    },
+    {
+     "expression": "((touching_cell_area * -neighbor_pred_agreement) - disagree_late)",
+     "valid": true,
+     "cal_precision": 0.2756248437890527,
+     "app_precision": 0.29026827629795404
+    },
+    {
+     "expression": "(rank(bbox_fill) * area)",
+     "valid": true,
+     "cal_precision": 0.4036115971007248,
+     "app_precision": 0.3519869300271496
+    },
+    {
+     "expression": "((local_flag_density * rank(disagree_mean)) + purity)",
+     "valid": true,
+     "cal_precision": 0.17620594851287177,
+     "app_precision": 0.15549213138343754
+    },
+    {
+     "expression": "((rank(local_flag_density) * rank(dist_label_edge)) + log1p(local_flag_density))",
+     "valid": true,
+     "cal_precision": 0.10939765058735317,
+     "app_precision": 0.08049083949135227
+    },
+    {
+     "expression": "rank(n_pred_classes)",
+     "valid": true,
+     "cal_precision": 0.4060797300674831,
+     "app_precision": 0.3770297612185921
+    },
+    {
+     "expression": "(rank(combo_mean_persist) + -purity)",
+     "valid": true,
+     "cal_precision": 0.6247125718570358,
+     "app_precision": 0.6010339111734753
+    },
+    {
+     "expression": "(disagree_max - dist_label_edge)",
+     "valid": true,
+     "cal_precision": 0.5829042739315171,
+     "app_precision": 0.5629946456041881
+    },
+    {
+     "expression": "(-purity * local_disagree_mean)",
+     "valid": true,
+     "cal_precision": 0.42323169207698075,
+     "app_precision": 0.3884699625152543
+    }
+   ],
+   "n_invalid": 0,
+   "selected": "(rank(combo_mean_persist) + -purity)"
+  },
+  {
+   "seed": 2,
+   "candidates": [
+    {
+     "expression": "((log1p(pred_persistence) * rank(combo_early_persist)) * touching_cell_area)",
+     "valid": true,
+     "cal_precision": 0.5785241189702575,
+     "app_precision": 0.5457608051866486
+    },
+    {
+     "expression": "((rank(memorization) + bbox_fill) + pred_persistence)",
+     "valid": true,
+     "cal_precision": 0.2772556860784804,
+     "app_precision": 0.2699776204540305
+    },
+    {
+     "expression": "((combo_early_persist * p_pred) * combo_early_persist)",
+     "valid": true,
+     "cal_precision": 0.5308172956760809,
+     "app_precision": 0.506336233796692
+    },
+    {
+     "expression": "(rank(combo_mean_persist) - combo_early_max_mem)",
+     "valid": true,
+     "cal_precision": 0.4871219695076231,
+     "app_precision": 0.4417277168490553
+    },
+    {
+     "expression": "((neighbor_pred_agreement - pred_class) * -combo_early_max_mem)",
+     "valid": true,
+     "cal_precision": 0.3154836290927268,
+     "app_precision": 0.29787056433821335
+    },
+    {
+     "expression": "((rank(disagree_max) - p_pred) * memorization)",
+     "valid": true,
+     "cal_precision": 0.40496125968507873,
+     "app_precision": 0.37384574410996585
+    },
+    {
+     "expression": "(-purity - aspect)",
+     "valid": true,
+     "cal_precision": 0.5180829792551862,
+     "app_precision": 0.4959533964836685
+    },
+    {
+     "expression": "(-local_disagree_mean * area)",
+     "valid": true,
+     "cal_precision": 0.5439265183704074,
+     "app_precision": 0.5065488991091908
+    },
+    {
+     "expression": "-local_flag_density",
+     "valid": true,
+     "cal_precision": 0.5600349912521869,
+     "app_precision": 0.5231189057475285
+    },
+    {
+     "expression": "log1p(n_pred_classes)",
+     "valid": true,
+     "cal_precision": 0.4060797300674831,
+     "app_precision": 0.3770297612185921
+    },
+    {
+     "expression": "((rank(log_area) - rank(frac_disagree)) - disagree_max)",
+     "valid": true,
+     "cal_precision": 0.3380592351912022,
+     "app_precision": 0.30883177180018206
+    },
+    {
+     "expression": "neighbor_pred_agreement",
+     "valid": true,
+     "cal_precision": 0.3270369907523119,
+     "app_precision": 0.30831700249235794
+    },
+    {
+     "expression": "(combo_mean_persist - touching_cell_area)",
+     "valid": true,
+     "cal_precision": 0.16019745063734067,
+     "app_precision": 0.18720510078745792
+    },
+    {
+     "expression": "((rank(combo_mean_persist) + rank(pred_class)) + disagree_late)",
+     "valid": true,
+     "cal_precision": 0.23920894776305923,
+     "app_precision": 0.21596858118448617
+    },
+    {
+     "expression": "final_disagree",
+     "valid": true,
+     "cal_precision": 0.5165646088477881,
+     "app_precision": 0.48691810199189883
+    },
+    {
+     "expression": "(-disagree_max - log_area)",
+     "valid": true,
+     "cal_precision": 0.5537990502374407,
+     "app_precision": 0.5161367259082001
+    },
+    {
+     "expression": "(area * local_flag_density)",
+     "valid": true,
+     "cal_precision": 0.324656335916021,
+     "app_precision": 0.27963103562044606
+    },
+    {
+     "expression": "((aspect * rank(log_area)) - pred_class)",
+     "valid": true,
+     "cal_precision": 0.6621844538865284,
+     "app_precision": 0.6009245972277983
+    },
+    {
+     "expression": "log1p(disagree_mean)",
+     "valid": true,
+     "cal_precision": 0.5475256185953512,
+     "app_precision": 0.5252674216616515
+    },
+    {
+     "expression": "(p_pred + log1p(disagree_max))",
+     "valid": true,
+     "cal_precision": 0.49666333416645836,
+     "app_precision": 0.47256021210880517
+    },
+    {
+     "expression": "(final_disagree + rank(area))",
+     "valid": true,
+     "cal_precision": 0.5513559110222445,
+     "app_precision": 0.5070358430490243
+    },
+    {
+     "expression": "(-pred_class + rank(frac_disagree))",
+     "valid": true,
+     "cal_precision": 0.7750874781304674,
+     "app_precision": 0.7578795479570217
+    },
+    {
+     "expression": "((log1p(combo_mean_persist) * rank(touching_cell_area)) + rank(log_area))",
+     "valid": true,
+     "cal_precision": 0.5004686328417896,
+     "app_precision": 0.4588462807420628
+    },
+    {
+     "expression": "((log1p(combo_early_persist) - log1p(frac_disagree)) * aspect)",
+     "valid": true,
+     "cal_precision": 0.5059860034991253,
+     "app_precision": 0.4506854978157086
+    }
+   ],
+   "n_invalid": 0,
+   "selected": "(-pred_class + rank(frac_disagree))"
+  },
+  {
+   "seed": 3,
+   "candidates": [
+    {
+     "expression": "((rank(disagree_max) + disagree_late) - rank(touching_cell_area))",
+     "valid": true,
+     "cal_precision": 0.4258622844288928,
+     "app_precision": 0.3992701803481351
+    },
+    {
+     "expression": "(rank(combo_late_persist) * rank(n_pred_classes))",
+     "valid": true,
+     "cal_precision": 0.45587978005498625,
+     "app_precision": 0.4262985502983277
+    },
+    {
+     "expression": "(combo_mean_persist - combo_early_persist)",
+     "valid": true,
+     "cal_precision": 0.4133279180204949,
+     "app_precision": 0.3705842134762232
+    },
+    {
+     "expression": "region_disagree_mean",
+     "valid": true,
+     "cal_precision": 0.40536115971007247,
+     "app_precision": 0.3765467923313286
+    },
+    {
+     "expression": "((pred_persistence + log1p(purity)) * rank(n_pred_classes))",
+     "valid": true,
+     "cal_precision": 0.3961822044488878,
+     "app_precision": 0.35521467271404666
+    },
+    {
+     "expression": "((log1p(combo_early_max_mem) + disagree_mean) * -neighbor_pred_agreement)",
+     "valid": true,
+     "cal_precision": 0.5105911022244439,
+     "app_precision": 0.47044548414152776
+    },
+    {
+     "expression": "(final_disagree - rank(log_area))",
+     "valid": true,
+     "cal_precision": 0.6060172456885778,
+     "app_precision": 0.592757851722589
+    },
+    {
+     "expression": "(purity + p_pred)",
+     "valid": true,
+     "cal_precision": 0.38213571607098223,
+     "app_precision": 0.351273408090822
+    },
+    {
+     "expression": "combo_early_max_mem",
+     "valid": true,
+     "cal_precision": 0.42279430142464386,
+     "app_precision": 0.40583895472017617
+    },
+    {
+     "expression": "rank(region_disagree_mean)",
+     "valid": true,
+     "cal_precision": 0.40536115971007247,
+     "app_precision": 0.3765467923313286
+    },
+    {
+     "expression": "(local_flag_density * final_disagree)",
+     "valid": true,
+     "cal_precision": 0.3079230192451887,
+     "app_precision": 0.26402696675663534
+    },
+    {
+     "expression": "((combo_early_persist - rank(combo_early_max_mem)) - local_disagree_mean)",
+     "valid": true,
+     "cal_precision": 0.42596850787303175,
+     "app_precision": 0.39062642853451734
+    },
+    {
+     "expression": "((rank(combo_late_persist) + log1p(memorization)) + n_pred_classes)",
+     "valid": true,
+     "cal_precision": 0.4307923019245189,
+     "app_precision": 0.3944762669486304
+    },
+    {
+     "expression": "(log1p(bbox_fill) - rank(disagree_early))",
+     "valid": true,
+     "cal_precision": 0.4102161959510123,
+     "app_precision": 0.37057626337108307
+    },
+    {
+     "expression": "((disagree_late - disagree_late) + dist_label_edge)",
+     "valid": true,
+     "cal_precision": 0.13549112721819545,
+     "app_precision": 0.09798504585223139
+    },
+    {
+     "expression": "rank(local_flag_density)",
+     "valid": true,
+     "cal_precision": 0.1158897775556111,
+     "app_precision": 0.08415981301352711
+    },
+    {
+     "expression": "((pred_class - pred_class) * aspect)",
+     "valid": true,
+     "cal_precision": 0.46683954011497125,
+     "app_precision": 0.42271901545897944
+    },
+    {
+     "expression": "((log1p(disagree_mean) - rank(disagree_mean)) * rank(disagree_max))",
+     "valid": true,
+     "cal_precision": 0.4390464883779055,
+     "app_precision": 0.3976006582687056
+    },
+    {
+     "expression": "(log1p(disagree_early) - combo_early_persist)",
+     "valid": true,
+     "cal_precision": 0.5450324918770307,
+     "app_precision": 0.5103788622604534
+    },
+    {
+     "expression": "(pred_class + final_disagree)",
+     "valid": true,
+     "cal_precision": 0.33517870532366906,
+     "app_precision": 0.31078948519094163
+    },
+    {
+     "expression": "((rank(region_disagree_mean) + log1p(pred_persistence)) * n_pred_classes)",
+     "valid": true,
+     "cal_precision": 0.4110034991252187,
+     "app_precision": 0.3797009965456793
+    },
+    {
+     "expression": "((n_pred_classes - rank(combo_early_max_mem)) + -log_area)",
+     "valid": true,
+     "cal_precision": 0.587453136715821,
+     "app_precision": 0.5485830925113985
+    },
+    {
+     "expression": "((combo_late_persist - log1p(region_disagree_mean)) - rank(dist_label_edge))",
+     "valid": true,
+     "cal_precision": 0.699206448387903,
+     "app_precision": 0.6659385695375821
+    },
+    {
+     "expression": "memorization",
+     "valid": true,
+     "cal_precision": 0.33714071482129465,
+     "app_precision": 0.31507260433519235
+    }
+   ],
+   "n_invalid": 0,
+   "selected": "((combo_late_persist - log1p(region_disagree_mean)) - rank(dist_label_edge))"
+  },
+  {
+   "seed": 4,
+   "candidates": [
+    {
+     "expression": "((p_pred + rank(p_pred)) - pred_class)",
+     "valid": true,
+     "cal_precision": 0.7299237690577356,
+     "app_precision": 0.6934777337430288
+    },
+    {
+     "expression": "(rank(touching_cell_area) * n_pred_classes)",
+     "valid": true,
+     "cal_precision": 0.5131404648837791,
+     "app_precision": 0.4936379283616026
+    },
+    {
+     "expression": "(-neighbor_pred_agreement - neighbor_pred_agreement)",
+     "valid": true,
+     "cal_precision": 0.5838165458635342,
+     "app_precision": 0.5549312514658007
+    },
+    {
+     "expression": "((log1p(pred_class) - region_disagree_mean) - rank(pred_class))",
+     "valid": true,
+     "cal_precision": 0.3520744813796551,
+     "app_precision": 0.3083428403340634
+    },
+    {
+     "expression": "region_disagree_mean",
+     "valid": true,
+     "cal_precision": 0.40536115971007247,
+     "app_precision": 0.3765467923313286
+    },
+    {
+     "expression": "rank(purity)",
+     "valid": true,
+     "cal_precision": 0.44918770307423145,
+     "app_precision": 0.41851937241870024
+    },
+    {
+     "expression": "(-area - local_disagree_mean)",
+     "valid": true,
+     "cal_precision": 0.5557735566108473,
+     "app_precision": 0.518285241822323
+    },
+    {
+     "expression": "((rank(combo_early_max) - disagree_late) - log_area)",
+     "valid": true,
+     "cal_precision": 0.5568857785553611,
+     "app_precision": 0.5210975915156478
+    },
+    {
+     "expression": "pred_persistence",
+     "valid": true,
+     "cal_precision": 0.4834978755311172,
+     "app_precision": 0.45829573596110806
+    },
+    {
+     "expression": "area",
+     "valid": true,
+     "cal_precision": 0.4418707823044239,
+     "app_precision": 0.39874547340888583
+    },
+    {
+     "expression": "rank(combo_late_persist)",
+     "valid": true,
+     "cal_precision": 0.5291677080729817,
+     "app_precision": 0.5044898218778944
+    },
+    {
+     "expression": "((n_pred_classes * -log_area) + log1p(memorization))",
+     "valid": true,
+     "cal_precision": 0.5540677330667333,
+     "app_precision": 0.5205371091032679
+    },
+    {
+     "expression": "((memorization + log1p(disagree_early)) + local_disagree_mean)",
+     "valid": true,
+     "cal_precision": 0.3735441139715071,
+     "app_precision": 0.3562601115399751
+    },
+    {
+     "expression": "neighbor_pred_agreement",
+     "valid": true,
+     "cal_precision": 0.3270369907523119,
+     "app_precision": 0.30831700249235794
+    },
+    {
+     "expression": "log1p(local_flag_density)",
+     "valid": true,
+     "cal_precision": 0.1158897775556111,
+     "app_precision": 0.08415981301352711
+    },
+    {
+     "expression": "((log1p(combo_mean_persist) + -disagree_late) * -pred_class)",
+     "valid": true,
+     "cal_precision": 0.2699325168707823,
+     "app_precision": 0.24299297608210868
+    },
+    {
+     "expression": "((log1p(neighbor_pred_agreement) + combo_mean_persist) - rank(combo_early_max_mem))",
+     "valid": true,
+     "cal_precision": 0.40327418145463634,
+     "app_precision": 0.3864406981782334
+    },
+    {
+     "expression": "((local_disagree_mean + rank(pred_persistence)) - frac_disagree)",
+     "valid": true,
+     "cal_precision": 0.31454011497125717,
+     "app_precision": 0.29028020145566424
+    },
+    {
+     "expression": "(frac_disagree + disagree_late)",
+     "valid": true,
+     "cal_precision": 0.5653274181454636,
+     "app_precision": 0.5401380933262843
+    },
+    {
+     "expression": "(log_area + bbox_fill)",
+     "valid": true,
+     "cal_precision": 0.43469132716820796,
+     "app_precision": 0.3835369222757971
+    },
+    {
+     "expression": "(-combo_early_max - local_flag_density)",
+     "valid": true,
+     "cal_precision": 0.5482504373906524,
+     "app_precision": 0.5063123834812715
+    },
+    {
+     "expression": "((bbox_fill - rank(disagree_mean)) - rank(disagree_mean))",
+     "valid": true,
+     "cal_precision": 0.4643526618345414,
+     "app_precision": 0.4286259435781038
+    },
+    {
+     "expression": "((rank(combo_late_persist) - -touching_cell_area) - n_pred_classes)",
+     "valid": true,
+     "cal_precision": 0.5323606598350412,
+     "app_precision": 0.5239139162615426
+    },
+    {
+     "expression": "p_pred",
+     "valid": true,
+     "cal_precision": 0.49067733066733316,
+     "app_precision": 0.468760061851818
+    }
+   ],
+   "n_invalid": 0,
+   "selected": "((p_pred + rank(p_pred)) - pred_class)"
+  },
+  {
+   "seed": 5,
+   "candidates": [
+    {
+     "expression": "((touching_cell_area + log1p(combo_late_persist)) - rank(area))",
+     "valid": true,
+     "cal_precision": 0.5324606348412897,
+     "app_precision": 0.5239298164718228
+    },
+    {
+     "expression": "(rank(combo_early_persist) + final_disagree)",
+     "valid": true,
+     "cal_precision": 0.5511747063234191,
+     "app_precision": 0.5261021827013662
+    },
+    {
+     "expression": "rank(purity)",
+     "valid": true,
+     "cal_precision": 0.44918770307423145,
+     "app_precision": 0.41851937241870024
+    },
+    {
+     "expression": "combo_early_persist",
+     "valid": true,
+     "cal_precision": 0.5085978505373656,
+     "app_precision": 0.4843482305053484
+    },
+    {
+     "expression": "neighbor_pred_agreement",
+     "valid": true,
+     "cal_precision": 0.3270369907523119,
+     "app_precision": 0.30831700249235794
+    },
+    {
+     "expression": "-combo_mean_persist",
+     "valid": true,
+     "cal_precision": 0.45686078480379905,
+     "app_precision": 0.4138705484380031
+    },
+    {
+     "expression": "(rank(n_pred_classes) - log1p(p_pred))",
+     "valid": true,
+     "cal_precision": 0.39809422644338915,
+     "app_precision": 0.36098247399321853
+    },
+    {
+     "expression": "(rank(local_disagree_mean) * combo_mean_persist)",
+     "valid": true,
+     "cal_precision": 0.4876280929767558,
+     "app_precision": 0.4628014580492827
+    },
+    {
+     "expression": "(frac_disagree * rank(local_disagree_mean))",
+     "valid": true,
+     "cal_precision": 0.48971507123219193,
+     "app_precision": 0.46477904670289266
+    },
+    {
+     "expression": "((rank(region_disagree_mean) - -disagree_mean) + rank(area))",
+     "valid": true,
+     "cal_precision": 0.48150462384403897,
+     "app_precision": 0.4394122487269894
+    },
+    {
+     "expression": "log1p(touching_cell_area)",
+     "valid": true,
+     "cal_precision": 0.532535616095976,
+     "app_precision": 0.5236952883701887
+    },
+    {
+     "expression": "disagree_late",
+     "valid": true,
+     "cal_precision": 0.5234066483379155,
+     "app_precision": 0.49640257742408644
+    },
+    {
+     "expression": "(combo_late_persist + log1p(touching_cell_area))",
+     "valid": true,
+     "cal_precision": 0.5420394901274681,
+     "app_precision": 0.5315480047223624
+    },
+    {
+     "expression": "touching_cell_area",
+     "valid": true,
+     "cal_precision": 0.532535616095976,
+     "app_precision": 0.5236952883701887
+    },
+    {
+     "expression": "rank(area)",
+     "valid": true,
+     "cal_precision": 0.4418707823044239,
+     "app_precision": 0.39874547340888583
+    },
+    {
+     "expression": "((final_disagree * local_disagree_mean) * log1p(disagree_max))",
+     "valid": true,
+     "cal_precision": 0.47090102474381407,
+     "app_precision": 0.4478433352281084
+    },
+    {
+     "expression": "((combo_mean_persist + rank(pred_persistence)) * bbox_fill)",
+     "valid": true,
+     "cal_precision": 0.3581979505123719,
+     "app_precision": 0.3347928401353108
+    },
+    {
+     "expression": "((-n_pred_classes + pred_class) * rank(memorization))",
+     "valid": true,
+     "cal_precision": 0.32942389402649336,
+     "app_precision": 0.3087840711693412
+    },
+    {
+     "expression": "((log1p(purity) + rank(combo_early_max_mem)) * log1p(touching_cell_area))",
+     "valid": true,
+     "cal_precision": 0.5473131717070733,
+     "app_precision": 0.5121735984958401
+    },
+    {
+     "expression": "((combo_mean_persist - disagree_max) * aspect)",
+     "valid": true,
+     "cal_precision": 0.4952699325168708,
+     "app_precision": 0.4737507403535412
+    },
+    {
+     "expression": "(rank(touching_cell_area) * combo_early_max)",
+     "valid": true,
+     "cal_precision": 0.5863284178955261,
+     "app_precision": 0.5522540535598583
+    },
+    {
+     "expression": "((combo_mean_persist - purity) - log1p(combo_late_persist))",
+     "valid": true,
+     "cal_precision": 0.5891714571357161,
+     "app_precision": 0.5651868870965818
+    },
+    {
+     "expression": "-final_disagree",
+     "valid": true,
+     "cal_precision": 0.39766308422894275,
+     "app_precision": 0.3528077783828691
+    },
+    {
+     "expression": "(purity * log1p(aspect))",
+     "valid": true,
+     "cal_precision": 0.5686703324168958,
+     "app_precision": 0.5199984894800234
+    }
+   ],
+   "n_invalid": 0,
+   "selected": "((combo_mean_persist - purity) - log1p(combo_late_persist))"
+  },
+  {
+   "seed": 6,
+   "candidates": [
+    {
+     "expression": "(log1p(log_area) - log1p(p_pred))",
+     "valid": true,
+     "cal_precision": 0.45339915021244687,
+     "app_precision": 0.39425962658356156
+    },
+    {
+     "expression": "(pred_class * log1p(combo_early_persist))",
+     "valid": true,
+     "cal_precision": 0.25104348912771807,
+     "app_precision": 0.2401706887573588
+    },
+    {
+     "expression": "((rank(n_pred_classes) * aspect) * rank(disagree_mean))",
+     "valid": true,
+     "cal_precision": 0.5639652586853287,
+     "app_precision": 0.5246970016178464
+    },
+    {
+     "expression": "(local_flag_density + rank(disagree_late))",
+     "valid": true,
+     "cal_precision": 0.2435828542864284,
+     "app_precision": 0.20632907870206582
+    },
+    {
+     "expression": "(-local_flag_density - rank(log_area))",
+     "valid": true,
+     "cal_precision": 0.5591164708822794,
+     "app_precision": 0.5219899908176285
+    },
+    {
+     "expression": "((-memorization - local_disagree_mean) * rank(dist_label_edge))",
+     "valid": true,
+     "cal_precision": 0.46574606348412895,
+     "app_precision": 0.42039360970548834
+    },
+    {
+     "expression": "-disagree_early",
+     "valid": true,
+     "cal_precision": 0.387215696075981,
+     "app_precision": 0.3441938394635269
+    },
+    {
+     "expression": "log1p(bbox_fill)",
+     "valid": true,
+     "cal_precision": 0.5505748562859285,
+     "app_precision": 0.51160119092575
+    },
+    {
+     "expression": "(combo_early_persist - frac_disagree)",
+     "valid": true,
+     "cal_precision": 0.4065483629092727,
+     "app_precision": 0.36582607554984914
+    },
+    {
+     "expression": "(log1p(pred_class) * log1p(dist_label_edge))",
+     "valid": true,
+     "cal_precision": 0.13394151462134465,
+     "app_precision": 0.11042696039655124
+    },
+    {
+     "expression": "((combo_early_max_mem * combo_mean_persist) * disagree_mean)",
+     "valid": true,
+     "cal_precision": 0.5176955761059735,
+     "app_precision": 0.4963409641092503
+    },
+    {
+     "expression": "rank(disagree_mean)",
+     "valid": true,
+     "cal_precision": 0.5475256185953512,
+     "app_precision": 0.5252674216616515
+    },
+    {
+     "expression": "((-dist_label_edge * log_area) * final_disagree)",
+     "valid": true,
+     "cal_precision": 0.5283366658335417,
+     "app_precision": 0.49161065155086675
+    },
+    {
+     "expression": "(log1p(disagree_late) * rank(p_pred))",
+     "valid": true,
+     "cal_precision": 0.5403086728317921,
+     "app_precision": 0.5067695145268296
+    },
+    {
+     "expression": "-pred_persistence",
+     "valid": true,
+     "cal_precision": 0.49222069482629344,
+     "app_precision": 0.4403265108181056
+    },
+    {
+     "expression": "combo_early_persist",
+     "valid": true,
+     "cal_precision": 0.5085978505373656,
+     "app_precision": 0.4843482305053484
+    },
+    {
+     "expression": "local_disagree_mean",
+     "valid": true,
+     "cal_precision": 0.43281679580104976,
+     "app_precision": 0.40992332123592334
+    },
+    {
+     "expression": "((purity + -disagree_max) * memorization)",
+     "valid": true,
+     "cal_precision": 0.4773494126468383,
+     "app_precision": 0.43845624858388754
+    },
+    {
+     "expression": "dist_label_edge",
+     "valid": true,
+     "cal_precision": 0.13549112721819545,
+     "app_precision": 0.09798504585223139
+    },
+    {
+     "expression": "(local_disagree_mean - neighbor_pred_agreement)",
+     "valid": true,
+     "cal_precision": 0.5621469632591852,
+     "app_precision": 0.5289006197106957
+    },
+    {
+     "expression": "memorization",
+     "valid": true,
+     "cal_precision": 0.33714071482129465,
+     "app_precision": 0.31507260433519235
+    },
+    {
+     "expression": "(combo_early_max_mem * disagree_mean)",
+     "valid": true,
+     "cal_precision": 0.5026243439140214,
+     "app_precision": 0.485455282646113
+    },
+    {
+     "expression": "(rank(local_flag_density) * bbox_fill)",
+     "valid": true,
+     "cal_precision": 0.12885528617845537,
+     "app_precision": 0.09874428089311481
+    },
+    {
+     "expression": "-local_disagree_mean",
+     "valid": true,
+     "cal_precision": 0.43964008997750564,
+     "app_precision": 0.40693408170323053
+    }
+   ],
+   "n_invalid": 0,
+   "selected": "((rank(n_pred_classes) * aspect) * rank(disagree_mean))"
+  },
+  {
+   "seed": 7,
+   "candidates": [
+    {
+     "expression": "((aspect + rank(bbox_fill)) * log1p(dist_label_edge))",
+     "valid": true,
+     "cal_precision": 0.2975318670332417,
+     "app_precision": 0.22901669124574173
+    },
+    {
+     "expression": "((final_disagree - -disagree_early) + log1p(touching_cell_area))",
+     "valid": true,
+     "cal_precision": 0.5624093976505874,
+     "app_precision": 0.550819059582063
+    },
+    {
+     "expression": "((-frac_disagree * combo_late_persist) * area)",
+     "valid": true,
+     "cal_precision": 0.49222069482629344,
+     "app_precision": 0.4403265108181056
+    },
+    {
+     "expression": "((aspect + rank(combo_late_persist)) + memorization)",
+     "valid": true,
+     "cal_precision": 0.5865221194701324,
+     "app_precision": 0.5298605949063676
+    },
+    {
+     "expression": "(final_disagree - pred_class)",
+     "valid": true,
+     "cal_precision": 0.7288552861784554,
+     "app_precision": 0.6972758964737309
+    },
+    {
+     "expression": "((aspect + rank(pred_persistence)) + rank(area))",
+     "valid": true,
+     "cal_precision": 0.5467320669832542,
+     "app_precision": 0.4867690375205212
+    },
+    {
+     "expression": "((rank(n_pred_classes) - rank(region_disagree_mean)) + combo_early_max)",
+     "valid": true,
+     "cal_precision": 0.49503249187703074,
+     "app_precision": 0.4546744630697741
+    },
+    {
+     "expression": "(pred_persistence - memorization)",
+     "valid": true,
+     "cal_precision": 0.44921894526368406,
+     "app_precision": 0.4011603178452035
+    },
+    {
+     "expression": "((purity - combo_late_persist) * disagree_max)",
+     "valid": true,
+     "cal_precision": 0.3287428142964259,
+     "app_precision": 0.307301376560705
+    },
+    {
+     "expression": "((combo_early_max + log1p(disagree_max)) + log1p(disagree_mean))",
+     "valid": true,
+     "cal_precision": 0.5031867033241689,
+     "app_precision": 0.48486498733945754
+    },
+    {
+     "expression": "(log1p(local_flag_density) * bbox_fill)",
+     "valid": true,
+     "cal_precision": 0.12513121719570108,
+     "app_precision": 0.09629366098366651
+    },
+    {
+     "expression": "(aspect * rank(log_area))",
+     "valid": true,
+     "cal_precision": 0.44132716820794804,
+     "app_precision": 0.3950983626758464
+    },
+    {
+     "expression": "(rank(combo_early_persist) - rank(disagree_mean))",
+     "valid": true,
+     "cal_precision": 0.3403149212696826,
+     "app_precision": 0.3033561368849103
+    },
+    {
+     "expression": "(rank(pred_class) * log1p(final_disagree))",
+     "valid": true,
+     "cal_precision": 0.24435766058485378,
+     "app_precision": 0.21610373297186855
+    },
+    {
+     "expression": "(local_disagree_mean + log_area)",
+     "valid": true,
+     "cal_precision": 0.4803736565858535,
+     "app_precision": 0.4343062937007342
+    },
+    {
+     "expression": "(p_pred - rank(p_pred))",
+     "valid": true,
+     "cal_precision": 0.5014871282179455,
+     "app_precision": 0.4613684515977724
+    },
+    {
+     "expression": "(memorization - rank(frac_disagree))",
+     "valid": true,
+     "cal_precision": 0.4449950012496876,
+     "app_precision": 0.40743891337962945
+    },
+    {
+     "expression": "(local_disagree_mean - log1p(bbox_fill))",
+     "valid": true,
+     "cal_precision": 0.5193389152711823,
+     "app_precision": 0.5084131987645537
+    },
+    {
+     "expression": "((rank(combo_early_persist) * region_disagree_mean) - -disagree_mean)",
+     "valid": true,
+     "cal_precision": 0.4701324668832792,
+     "app_precision": 0.44670249514049826
+    },
+    {
+     "expression": "(combo_early_max_mem + log1p(disagree_mean))",
+     "valid": true,
+     "cal_precision": 0.48359785053736565,
+     "app_precision": 0.466098764156156
+    },
+    {
+     "expression": "((rank(final_disagree) + combo_early_persist) - -pred_class)",
+     "valid": true,
+     "cal_precision": 0.3164958760309923,
+     "app_precision": 0.2921683514264476
+    },
+    {
+     "expression": "(log1p(local_disagree_mean) - disagree_mean)",
+     "valid": true,
+     "cal_precision": 0.535853536615846,
+     "app_precision": 0.4860276902162031
+    },
+    {
+     "expression": "((combo_early_max - log_area) * rank(dist_label_edge))",
+     "valid": true,
+     "cal_precision": 0.5793989002749312,
+     "app_precision": 0.5510257623157067
+    },
+    {
+     "expression": "final_disagree",
+     "valid": true,
+     "cal_precision": 0.5165646088477881,
+     "app_precision": 0.48691810199189883
+    }
+   ],
+   "n_invalid": 0,
+   "selected": "(final_disagree - pred_class)"
+  },
+  {
+   "seed": 8,
+   "candidates": [
+    {
+     "expression": "((combo_early_max_mem + disagree_late) - combo_early_max_mem)",
+     "valid": true,
+     "cal_precision": 0.5234066483379155,
+     "app_precision": 0.49640257742408644
+    },
+    {
+     "expression": "(log1p(combo_early_persist) + -disagree_mean)",
+     "valid": true,
+     "cal_precision": 0.3445888527868033,
+     "app_precision": 0.3104178177756401
+    },
+    {
+     "expression": "((log1p(frac_disagree) * rank(disagree_early)) - disagree_late)",
+     "valid": true,
+     "cal_precision": 0.33090477380654837,
+     "app_precision": 0.30469970465359403
+    },
+    {
+     "expression": "frac_disagree",
+     "valid": true,
+     "cal_precision": 0.5954823794051487,
+     "app_precision": 0.5771398701747831
+    },
+    {
+     "expression": "(aspect * rank(final_disagree))",
+     "valid": true,
+     "cal_precision": 0.6222194451387153,
+     "app_precision": 0.5762931839773581
+    },
+    {
+     "expression": "((log1p(combo_mean_persist) * rank(neighbor_pred_agreement)) - log1p(final_disagree))",
+     "valid": true,
+     "cal_precision": 0.18409147713071733,
+     "app_precision": 0.14883193080228485
+    },
+    {
+     "expression": "((-aspect * rank(disagree_max)) + rank(aspect))",
+     "valid": true,
+     "cal_precision": 0.5159335166208447,
+     "app_precision": 0.47573826663857627
+    },
+    {
+     "expression": "((log1p(disagree_max) + pred_class) + combo_late_persist)",
+     "valid": true,
+     "cal_precision": 0.29936890777305675,
+     "app_precision": 0.2676184267536938
+    },
+    {
+     "expression": "p_pred",
+     "valid": true,
+     "cal_precision": 0.49067733066733316,
+     "app_precision": 0.468760061851818
+    },
+    {
+     "expression": "(rank(pred_class) - final_disagree)",
+     "valid": true,
+     "cal_precision": 0.31263434141464636,
+     "app_precision": 0.2782834927991923
+    },
+    {
+     "expression": "log1p(dist_label_edge)",
+     "valid": true,
+     "cal_precision": 0.13549112721819545,
+     "app_precision": 0.09798504585223139
+    },
+    {
+     "expression": "log1p(combo_late_persist)",
+     "valid": true,
+     "cal_precision": 0.5291677080729817,
+     "app_precision": 0.5044898218778944
+    },
+    {
+     "expression": "combo_late_persist",
+     "valid": true,
+     "cal_precision": 0.5291677080729817,
+     "app_precision": 0.5044898218778944
+    },
+    {
+     "expression": "(bbox_fill + local_disagree_mean)",
+     "valid": true,
+     "cal_precision": 0.37953011747063237,
+     "app_precision": 0.35758976662466363
+    },
+    {
+     "expression": "disagree_max",
+     "valid": true,
+     "cal_precision": 0.4319795051237191,
+     "app_precision": 0.40638154939599075
+    },
+    {
+     "expression": "(rank(combo_late_persist) + rank(combo_mean_persist))",
+     "valid": true,
+     "cal_precision": 0.5357473131717071,
+     "app_precision": 0.5122590621260966
+    },
+    {
+     "expression": "((-combo_mean_persist + rank(combo_late_persist)) + area)",
+     "valid": true,
+     "cal_precision": 0.4418707823044239,
+     "app_precision": 0.3987891989871566
+    },
+    {
+     "expression": "((pred_persistence - combo_mean_persist) + aspect)",
+     "valid": true,
+     "cal_precision": 0.5888902774306424,
+     "app_precision": 0.5254939996581455
+    },
+    {
+     "expression": "((rank(disagree_late) * rank(log_area)) * -combo_early_max)",
+     "valid": true,
+     "cal_precision": 0.49229567608097974,
+     "app_precision": 0.4505284832391908
+    },
+    {
+     "expression": "((log1p(region_disagree_mean) * p_pred) - combo_early_max_mem)",
+     "valid": true,
+     "cal_precision": 0.4009435141214696,
+     "app_precision": 0.352970755538242
+    },
+    {
+     "expression": "(-frac_disagree + -neighbor_pred_agreement)",
+     "valid": true,
+     "cal_precision": 0.5953011747063234,
+     "app_precision": 0.5609773064248774
+    },
+    {
+     "expression": "rank(neighbor_pred_agreement)",
+     "valid": true,
+     "cal_precision": 0.3270369907523119,
+     "app_precision": 0.30831700249235794
+    },
+    {
+     "expression": "combo_early_persist",
+     "valid": true,
+     "cal_precision": 0.5085978505373656,
+     "app_precision": 0.4843482305053484
+    },
+    {
+     "expression": "p_pred",
+     "valid": true,
+     "cal_precision": 0.49067733066733316,
+     "app_precision": 0.468760061851818
+    }
+   ],
+   "n_invalid": 0,
+   "selected": "(aspect * rank(final_disagree))"
+  },
+  {
+   "seed": 9,
+   "candidates": [
+    {
+     "expression": "(log1p(local_disagree_mean) - disagree_early)",
+     "valid": true,
+     "cal_precision": 0.4063359160209947,
+     "app_precision": 0.3522294082339239
+    },
+    {
+     "expression": "(region_disagree_mean * p_pred)",
+     "valid": true,
+     "cal_precision": 0.44362034491377156,
+     "app_precision": 0.4177183993258311
+    },
+    {
+     "expression": "-final_disagree",
+     "valid": true,
+     "cal_precision": 0.39766308422894275,
+     "app_precision": 0.3528077783828691
+    },
+    {
+     "expression": "((rank(area) - n_pred_classes) * final_disagree)",
+     "valid": true,
+     "cal_precision": 0.33526618345413645,
+     "app_precision": 0.30753590466233915
+    },
+    {
+     "expression": "((combo_early_max_mem - pred_class) * log1p(combo_early_max_mem))",
+     "valid": true,
+     "cal_precision": 0.7330042489377656,
+     "app_precision": 0.7144819115232799
+    },
+    {
+     "expression": "((pred_class - disagree_early) - local_disagree_mean)",
+     "valid": true,
+     "cal_precision": 0.3413959010247438,
+     "app_precision": 0.2990988555823651
+    },
+    {
+     "expression": "rank(neighbor_pred_agreement)",
+     "valid": true,
+     "cal_precision": 0.3270369907523119,
+     "app_precision": 0.30831700249235794
+    },
+    {
+     "expression": "(combo_early_max - bbox_fill)",
+     "valid": true,
+     "cal_precision": 0.601718320419895,
+     "app_precision": 0.5837344823885295
+    },
+    {
+     "expression": "((rank(memorization) * combo_early_persist) + rank(disagree_early))",
+     "valid": true,
+     "cal_precision": 0.4283304173956511,
+     "app_precision": 0.41846173415643423
+    },
+    {
+     "expression": "combo_mean_persist",
+     "valid": true,
+     "cal_precision": 0.536053486628343,
+     "app_precision": 0.5125432783848567
+    },
+    {
+     "expression": "(rank(touching_cell_area) * disagree_mean)",
+     "valid": true,
+     "cal_precision": 0.6413459135216196,
+     "app_precision": 0.6105939126044942
+    },
+    {
+     "expression": "((rank(combo_early_max_mem) + final_disagree) + log1p(aspect))",
+     "valid": true,
+     "cal_precision": 0.5673831542114471,
+     "app_precision": 0.54471139130815
+    },
+    {
+     "expression": "dist_label_edge",
+     "valid": true,
+     "cal_precision": 0.13549112721819545,
+     "app_precision": 0.09798504585223139
+    },
+    {
+     "expression": "rank(touching_cell_area)",
+     "valid": true,
+     "cal_precision": 0.532535616095976,
+     "app_precision": 0.5236952883701887
+    },
+    {
+     "expression": "(rank(region_disagree_mean) + rank(memorization))",
+     "valid": true,
+     "cal_precision": 0.3492751812046988,
+     "app_precision": 0.32768942119259525
+    },
+    {
+     "expression": "(touching_cell_area - purity)",
+     "valid": true,
+     "cal_precision": 0.5325606098475382,
+     "app_precision": 0.5238463403678514
+    },
+    {
+     "expression": "log1p(purity)",
+     "valid": true,
+     "cal_precision": 0.44918770307423145,
+     "app_precision": 0.41851937241870024
+    },
+    {
+     "expression": "((rank(region_disagree_mean) + rank(disagree_max)) * rank(combo_mean_persist))",
+     "valid": true,
+     "cal_precision": 0.45791052236940766,
+     "app_precision": 0.43309986524571786
+    },
+    {
+     "expression": "aspect",
+     "valid": true,
+     "cal_precision": 0.5961697075731067,
+     "app_precision": 0.5367195481160238
+    },
+    {
+     "expression": "(aspect * disagree_mean)",
+     "valid": true,
+     "cal_precision": 0.5971944513871532,
+     "app_precision": 0.5595701378150726
+    },
+    {
+     "expression": "area",
+     "valid": true,
+     "cal_precision": 0.4418707823044239,
+     "app_precision": 0.39874547340888583
+    },
+    {
+     "expression": "(log1p(bbox_fill) * -local_disagree_mean)",
+     "valid": true,
+     "cal_precision": 0.48799675081229693,
+     "app_precision": 0.446577280984541
+    },
+    {
+     "expression": "-purity",
+     "valid": true,
+     "cal_precision": 0.539265183704074,
+     "app_precision": 0.507071618522155
+    },
+    {
+     "expression": "(dist_label_edge + n_pred_classes)",
+     "valid": true,
+     "cal_precision": 0.17358785303674082,
+     "app_precision": 0.13138940012481665
+    }
+   ],
+   "n_invalid": 0,
+   "selected": "((combo_early_max_mem - pred_class) * log1p(combo_early_max_mem))"
+  },
+  {
+   "seed": 10,
+   "candidates": [
+    {
+     "expression": "((rank(p_pred) + rank(touching_cell_area)) + local_flag_density)",
+     "valid": true,
+     "cal_precision": 0.3175518620344914,
+     "app_precision": 0.3033620994637654
+    },
+    {
+     "expression": "(n_pred_classes - final_disagree)",
+     "valid": true,
+     "cal_precision": 0.37187578105473634,
+     "app_precision": 0.34107342319602174
+    },
+    {
+     "expression": "log1p(local_flag_density)",
+     "valid": true,
+     "cal_precision": 0.1158897775556111,
+     "app_precision": 0.08415981301352711
+    },
+    {
+     "expression": "((bbox_fill * neighbor_pred_agreement) * rank(local_flag_density))",
+     "valid": true,
+     "cal_precision": 0.09797550612346913,
+     "app_precision": 0.07552997388390462
+    },
+    {
+     "expression": "disagree_early",
+     "valid": true,
+     "cal_precision": 0.49807548112971756,
+     "app_precision": 0.4831398145240471
+    },
+    {
+     "expression": "((frac_disagree * purity) + combo_early_max_mem)",
+     "valid": true,
+     "cal_precision": 0.42731192201949514,
+     "app_precision": 0.40635769908057034
+    },
+    {
+     "expression": "(pred_persistence - disagree_late)",
+     "valid": true,
+     "cal_precision": 0.2697138215446139,
+     "app_precision": 0.24432064364051215
+    },
+    {
+     "expression": "rank(disagree_late)",
+     "valid": true,
+     "cal_precision": 0.5234066483379155,
+     "app_precision": 0.49640257742408644
+    },
+    {
+     "expression": "((local_disagree_mean + rank(area)) + rank(pred_persistence))",
+     "valid": true,
+     "cal_precision": 0.4490189952511872,
+     "app_precision": 0.4104261653860372
+    },
+    {
+     "expression": "combo_mean_persist",
+     "valid": true,
+     "cal_precision": 0.536053486628343,
+     "app_precision": 0.5125432783848567
+    },
+    {
+     "expression": "((local_flag_density - rank(disagree_early)) - -combo_early_max)",
+     "valid": true,
+     "cal_precision": 0.1229442639340165,
+     "app_precision": 0.09533169826170951
+    },
+    {
+     "expression": "(log1p(bbox_fill) - rank(dist_label_edge))",
+     "valid": true,
+     "cal_precision": 0.5483441639590102,
+     "app_precision": 0.5138431205752696
+    },
+    {
+     "expression": "((frac_disagree - local_disagree_mean) * pred_class)",
+     "valid": true,
+     "cal_precision": 0.25674206448387904,
+     "app_precision": 0.23365557759501368
+    },
+    {
+     "expression": "combo_late_persist",
+     "valid": true,
+     "cal_precision": 0.5291677080729817,
+     "app_precision": 0.5044898218778944
+    },
+    {
+     "expression": "(-bbox_fill + final_disagree)",
+     "valid": true,
+     "cal_precision": 0.679455136215946,
+     "app_precision": 0.6549117737082073
+    },
+    {
+     "expression": "((disagree_mean + -purity) - local_disagree_mean)",
+     "valid": true,
+     "cal_precision": 0.7253686578355412,
+     "app_precision": 0.6880517869848829
+    },
+    {
+     "expression": "log_area",
+     "valid": true,
+     "cal_precision": 0.4418707823044239,
+     "app_precision": 0.39874547340888583
+    },
+    {
+     "expression": "(log1p(memorization) + -n_pred_classes)",
+     "valid": true,
+     "cal_precision": 0.4287178205448638,
+     "app_precision": 0.39784313647547986
+    },
+    {
+     "expression": "((n_pred_classes - -combo_early_max_mem) + log_area)",
+     "valid": true,
+     "cal_precision": 0.44722569357660585,
+     "app_precision": 0.40364075064892735
+    },
+    {
+     "expression": "(log1p(disagree_late) - rank(touching_cell_area))",
+     "valid": true,
+     "cal_precision": 0.3547675581104724,
+     "app_precision": 0.33842007560549986
+    },
+    {
+     "expression": "((log1p(purity) + -neighbor_pred_agreement) + log1p(memorization))",
+     "valid": true,
+     "cal_precision": 0.5378717820544864,
+     "app_precision": 0.5181500900349407
+    },
+    {
+     "expression": "((region_disagree_mean * touching_cell_area) - rank(disagree_mean))",
+     "valid": true,
+     "cal_precision": 0.5365533616595851,
+     "app_precision": 0.5146460811944238
+    },
+    {
+     "expression": "((touching_cell_area - rank(combo_late_persist)) * log1p(final_disagree))",
+     "valid": true,
+     "cal_precision": 0.5750999750062484,
+     "app_precision": 0.560104782385747
+    },
+    {
+     "expression": "((-frac_disagree * combo_early_persist) - log1p(disagree_early))",
+     "valid": true,
+     "cal_precision": 0.4053174206448388,
+     "app_precision": 0.3669669156374593
+    }
+   ],
+   "n_invalid": 0,
+   "selected": "((disagree_mean + -purity) - local_disagree_mean)"
+  }
+ ],
+ "s54": [
+  {
+   "expression": "final_disagree",
+   "valid": true,
+   "cal_precision": 0.5165646088477881,
+   "app_precision": 0.48691810199189883,
+   "rule": "final_disagree"
+  },
+  {
+   "expression": "-final_disagree",
+   "valid": true,
+   "cal_precision": 0.39766308422894275,
+   "app_precision": 0.3528077783828691,
+   "rule": "-final_disagree"
+  },
+  {
+   "expression": "disagree_mean",
+   "valid": true,
+   "cal_precision": 0.5475256185953512,
+   "app_precision": 0.5252674216616515,
+   "rule": "disagree_mean"
+  },
+  {
+   "expression": "-disagree_mean",
+   "valid": true,
+   "cal_precision": 0.44861284678830293,
+   "app_precision": 0.4100286601290302,
+   "rule": "-disagree_mean"
+  },
+  {
+   "expression": "disagree_max",
+   "valid": true,
+   "cal_precision": 0.4319795051237191,
+   "app_precision": 0.40638154939599075,
+   "rule": "disagree_max"
+  },
+  {
+   "expression": "-disagree_max",
+   "valid": true,
+   "cal_precision": 0.4814421394651337,
+   "app_precision": 0.4435383532947223,
+   "rule": "-disagree_max"
+  },
+  {
+   "expression": "disagree_early",
+   "valid": true,
+   "cal_precision": 0.49807548112971756,
+   "app_precision": 0.4831398145240471,
+   "rule": "disagree_early"
+  },
+  {
+   "expression": "-disagree_early",
+   "valid": true,
+   "cal_precision": 0.387215696075981,
+   "app_precision": 0.3441938394635269,
+   "rule": "-disagree_early"
+  },
+  {
+   "expression": "disagree_late",
+   "valid": true,
+   "cal_precision": 0.5234066483379155,
+   "app_precision": 0.49640257742408644,
+   "rule": "disagree_late"
+  },
+  {
+   "expression": "-disagree_late",
+   "valid": true,
+   "cal_precision": 0.43707198200449887,
+   "app_precision": 0.39141150141710623,
+   "rule": "-disagree_late"
+  },
+  {
+   "expression": "memorization",
+   "valid": true,
+   "cal_precision": 0.33714071482129465,
+   "app_precision": 0.31507260433519235,
+   "rule": "memorization"
+  },
+  {
+   "expression": "-memorization",
+   "valid": true,
+   "cal_precision": 0.41605848537865536,
+   "app_precision": 0.372778442494902,
+   "rule": "-memorization"
+  },
+  {
+   "expression": "frac_disagree",
+   "valid": true,
+   "cal_precision": 0.5954823794051487,
+   "app_precision": 0.5771398701747831,
+   "rule": "frac_disagree"
+  },
+  {
+   "expression": "-frac_disagree",
+   "valid": true,
+   "cal_precision": 0.49222069482629344,
+   "app_precision": 0.4403265108181056,
+   "rule": "-frac_disagree"
+  },
+  {
+   "expression": "pred_persistence",
+   "valid": true,
+   "cal_precision": 0.4834978755311172,
+   "app_precision": 0.45829573596110806,
+   "rule": "pred_persistence"
+  },
+  {
+   "expression": "-pred_persistence",
+   "valid": true,
+   "cal_precision": 0.49222069482629344,
+   "app_precision": 0.4403265108181056,
+   "rule": "-pred_persistence"
+  },
+  {
+   "expression": "combo_early_max_mem",
+   "valid": true,
+   "cal_precision": 0.42279430142464386,
+   "app_precision": 0.40583895472017617,
+   "rule": "combo_early_max_mem"
+  },
+  {
+   "expression": "-combo_early_max_mem",
+   "valid": true,
+   "cal_precision": 0.43593476630842287,
+   "app_precision": 0.3982684671004774,
+   "rule": "-combo_early_max_mem"
+  },
+  {
+   "expression": "combo_early_max",
+   "valid": true,
+   "cal_precision": 0.4794988752811797,
+   "app_precision": 0.46093517086763475,
+   "rule": "combo_early_max"
+  },
+  {
+   "expression": "-combo_early_max",
+   "valid": true,
+   "cal_precision": 0.45023744063984006,
+   "app_precision": 0.4128867229269107,
+   "rule": "-combo_early_max"
+  },
+  {
+   "expression": "combo_mean_persist",
+   "valid": true,
+   "cal_precision": 0.536053486628343,
+   "app_precision": 0.5125432783848567,
+   "rule": "combo_mean_persist"
+  },
+  {
+   "expression": "-combo_mean_persist",
+   "valid": true,
+   "cal_precision": 0.45686078480379905,
+   "app_precision": 0.4138705484380031,
+   "rule": "-combo_mean_persist"
+  },
+  {
+   "expression": "combo_early_persist",
+   "valid": true,
+   "cal_precision": 0.5085978505373656,
+   "app_precision": 0.4843482305053484,
+   "rule": "combo_early_persist"
+  },
+  {
+   "expression": "-combo_early_persist",
+   "valid": true,
+   "cal_precision": 0.43811547113221694,
+   "app_precision": 0.39818101594393585,
+   "rule": "-combo_early_persist"
+  },
+  {
+   "expression": "combo_late_persist",
+   "valid": true,
+   "cal_precision": 0.5291677080729817,
+   "app_precision": 0.5044898218778944,
+   "rule": "combo_late_persist"
+  },
+  {
+   "expression": "-combo_late_persist",
+   "valid": true,
+   "cal_precision": 0.4649150212446888,
+   "app_precision": 0.4191037051465006,
+   "rule": "-combo_late_persist"
+  },
+  {
+   "expression": "area",
+   "valid": true,
+   "cal_precision": 0.4418707823044239,
+   "app_precision": 0.39874547340888583,
+   "rule": "area"
+  },
+  {
+   "expression": "-area",
+   "valid": true,
+   "cal_precision": 0.5606973256685829,
+   "app_precision": 0.5243750223596707,
+   "rule": "-area"
+  },
+  {
+   "expression": "log_area",
+   "valid": true,
+   "cal_precision": 0.4418707823044239,
+   "app_precision": 0.39874547340888583,
+   "rule": "log_area"
+  },
+  {
+   "expression": "-log_area",
+   "valid": true,
+   "cal_precision": 0.5606973256685829,
+   "app_precision": 0.5243750223596707,
+   "rule": "-log_area"
+  },
+  {
+   "expression": "bbox_fill",
+   "valid": true,
+   "cal_precision": 0.5505748562859285,
+   "app_precision": 0.51160119092575,
+   "rule": "bbox_fill"
+  },
+  {
+   "expression": "-bbox_fill",
+   "valid": true,
+   "cal_precision": 0.587903024243939,
+   "app_precision": 0.5502228016965525,
+   "rule": "-bbox_fill"
+  },
+  {
+   "expression": "aspect",
+   "valid": true,
+   "cal_precision": 0.5961697075731067,
+   "app_precision": 0.5367195481160238,
+   "rule": "aspect"
+  },
+  {
+   "expression": "-aspect",
+   "valid": true,
+   "cal_precision": 0.4740439890027493,
+   "app_precision": 0.4446712432771923,
+   "rule": "-aspect"
+  },
+  {
+   "expression": "purity",
+   "valid": true,
+   "cal_precision": 0.44918770307423145,
+   "app_precision": 0.41851937241870024,
+   "rule": "purity"
+  },
+  {
+   "expression": "-purity",
+   "valid": true,
+   "cal_precision": 0.539265183704074,
+   "app_precision": 0.507071618522155,
+   "rule": "-purity"
+  },
+  {
+   "expression": "n_pred_classes",
+   "valid": true,
+   "cal_precision": 0.4060797300674831,
+   "app_precision": 0.3770297612185921,
+   "rule": "n_pred_classes"
+  },
+  {
+   "expression": "-n_pred_classes",
+   "valid": true,
+   "cal_precision": 0.44918770307423145,
+   "app_precision": 0.41851937241870024,
+   "rule": "-n_pred_classes"
+  },
+  {
+   "expression": "region_disagree_mean",
+   "valid": true,
+   "cal_precision": 0.40536115971007247,
+   "app_precision": 0.3765467923313286,
+   "rule": "region_disagree_mean"
+  },
+  {
+   "expression": "-region_disagree_mean",
+   "valid": true,
+   "cal_precision": 0.4694326418395401,
+   "app_precision": 0.4337716491300597,
+   "rule": "-region_disagree_mean"
+  },
+  {
+   "expression": "dist_label_edge",
+   "valid": true,
+   "cal_precision": 0.13549112721819545,
+   "app_precision": 0.09798504585223139,
+   "rule": "dist_label_edge"
+  },
+  {
+   "expression": "-dist_label_edge",
+   "valid": true,
+   "cal_precision": 0.5772619345163709,
+   "app_precision": 0.527390099734069,
+   "rule": "-dist_label_edge"
+  },
+  {
+   "expression": "touching_cell_area",
+   "valid": true,
+   "cal_precision": 0.532535616095976,
+   "app_precision": 0.5236952883701887,
+   "rule": "touching_cell_area"
+  },
+  {
+   "expression": "-touching_cell_area",
+   "valid": true,
+   "cal_precision": 0.15954136465883528,
+   "app_precision": 0.18699243547495917,
+   "rule": "-touching_cell_area"
+  },
+  {
+   "expression": "local_flag_density",
+   "valid": true,
+   "cal_precision": 0.1158897775556111,
+   "app_precision": 0.08415981301352711,
+   "rule": "local_flag_density"
+  },
+  {
+   "expression": "-local_flag_density",
+   "valid": true,
+   "cal_precision": 0.5600349912521869,
+   "app_precision": 0.5231189057475285,
+   "rule": "-local_flag_density"
+  },
+  {
+   "expression": "local_disagree_mean",
+   "valid": true,
+   "cal_precision": 0.43281679580104976,
+   "app_precision": 0.40992332123592334,
+   "rule": "local_disagree_mean"
+  },
+  {
+   "expression": "-local_disagree_mean",
+   "valid": true,
+   "cal_precision": 0.43964008997750564,
+   "app_precision": 0.40693408170323053,
+   "rule": "-local_disagree_mean"
+  },
+  {
+   "expression": "neighbor_pred_agreement",
+   "valid": true,
+   "cal_precision": 0.3270369907523119,
+   "app_precision": 0.30831700249235794,
+   "rule": "neighbor_pred_agreement"
+  },
+  {
+   "expression": "-neighbor_pred_agreement",
+   "valid": true,
+   "cal_precision": 0.5838165458635342,
+   "app_precision": 0.5549312514658007,
+   "rule": "-neighbor_pred_agreement"
+  },
+  {
+   "expression": "p_pred",
+   "valid": true,
+   "cal_precision": 0.49067733066733316,
+   "app_precision": 0.468760061851818,
+   "rule": "p_pred"
+  },
+  {
+   "expression": "-p_pred",
+   "valid": true,
+   "cal_precision": 0.48259185203699073,
+   "app_precision": 0.44687342240101124,
+   "rule": "-p_pred"
+  },
+  {
+   "expression": "pred_class",
+   "valid": true,
+   "cal_precision": 0.30591727068232943,
+   "app_precision": 0.2839558928166825,
+   "rule": "pred_class"
+  },
+  {
+   "expression": "-pred_class",
+   "valid": true,
+   "cal_precision": 0.6603036740814796,
+   "app_precision": 0.6278774411791596,
+   "rule": "-pred_class"
+  }
+ ],
+ "h13_rules": [
+  "final_disagree",
+  "disagree_mean",
+  "disagree_max",
+  "disagree_early",
+  "disagree_late",
+  "memorization",
+  "frac_disagree",
+  "pred_persistence",
+  "combo_early_max_mem",
+  "combo_early_max",
+  "combo_mean_persist",
+  "combo_early_persist",
+  "combo_late_persist"
+ ],
+ "frozen": {
+  "expression": "1 - bbox_fill",
+  "valid": true,
+  "cal_precision": 0.587903024243939,
+  "app_precision": 0.5502228016965525
+ }
+}

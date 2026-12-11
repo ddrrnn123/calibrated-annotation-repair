@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_edgenoise_mix",
+ "round": 2,
+ "direction": "c2bg",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "disagree_max",
+   "hypothesis": "Pixels where the model's maximum disagreement with the noisy label is highest are most likely mislabeled."
+  },
+  {
+   "expression": "combo_early_max",
+   "hypothesis": "Early training disagreement combined with memorization indicates persistent noise."
+  },
+  {
+   "expression": "-memorization",
+   "hypothesis": "Lower memorization scores correlate with noisy labels the model failed to internalize."
+  },
+  {
+   "expression": "1 - pred_persistence",
+   "hypothesis": "Pixels with unstable predictions across training are more likely to be mislabeled."
+  },
+  {
+   "expression": "1 - purity",
+   "hypothesis": "Regions with mixed predicted classes are more likely to contain labeling errors."
+  },
+  {
+   "expression": "1 / dist_label_edge",
+   "hypothesis": "Pixels near label edges have higher uncertainty and are more likely to be mislabeled."
+  },
+  {
+   "expression": "local_flag_density",
+   "hypothesis": "Clusters of candidate pixels indicate concentrated labeling noise."
+  },
+  {
+   "expression": "1 - neighbor_pred_agreement",
+   "hypothesis": "Pixels disagreeing with neighbors are more likely to be labeling outliers."
+  },
+  {
+   "expression": "1 - p_pred",
+   "hypothesis": "Low final prediction confidence suggests potential mislabeling."
+  },
+  {
+   "expression": "disagree_max * (1 - memorization)",
+   "hypothesis": "Combines high disagreement with low memorization as dual indicators of noise."
+  },
+  {
+   "expression": "log1p(area) * (1 - bbox_fill)",
+   "hypothesis": "Irregularly shaped small regions are more likely to be spurious."
+  },
+  {
+   "expression": "aspect / (1 + log1p(area))",
+   "hypothesis": "Unusual aspect ratios in small regions indicate labeling artifacts."
+  },
+  {
+   "expression": "1 / sqrt(touching_cell_area)",
+   "hypothesis": "Pixels in very large labeled cells are more likely to be correctly assigned."
+  },
+  {
+   "expression": "frac_disagree * disagree_max",
+   "hypothesis": "Sustained high disagreement over training epochs indicates noise."
+  },
+  {
+   "expression": "disagree_early - disagree_late",
+   "hypothesis": "Early disagreement that didn't resolve suggests persistent noise."
+  },
+  {
+   "expression": "disagree_max * (1 - pred_persistence)",
+   "hypothesis": "High disagreement combined with unstable predictions indicates noise."
+  },
+  {
+   "expression": "local_disagree_mean * local_flag_density",
+   "hypothesis": "High local disagreement density amplifies noise signals."
+  },
+  {
+   "expression": "dist_label_edge * (1 - purity)",
+   "hypothesis": "Edge proximity combined with class ambiguity increases noise likelihood."
+  },
+  {
+   "expression": "zscore(disagree_max)",
+   "hypothesis": "Standardized disagreement scores highlight extreme outliers."
+  },
+  {
+   "expression": "rank(disagree_max)",
+   "hypothesis": "Percentile ranking prioritizes top-disagreement pixels regardless of scale."
+  },
+  {
+   "expression": "disagree_mean + disagree_max",
+   "hypothesis": "Combines average and peak disagreement for comprehensive noise detection."
+  },
+  {
+   "expression": "log1p(area) * (1 - purity)",
+   "hypothesis": "Small regions with mixed classes are more likely to be labeling errors."
+  },
+  {
+   "expression": "bbox_fill * (1 - aspect)",
+   "hypothesis": "Compact, square-shaped regions are more likely to be valid labels."
+  },
+  {
+   "expression": "disagree_early * (-memorization)",
+   "hypothesis": "Early disagreement with low memorization indicates noise the model rejected."
+  }
+ ]
+}

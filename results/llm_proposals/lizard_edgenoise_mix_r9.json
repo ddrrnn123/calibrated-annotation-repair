@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_edgenoise_mix",
+ "round": 9,
+ "direction": "c2bg",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "zscore(final_disagree)",
+   "hypothesis": "Pixels where the model's final disagreement with noisy labels is higher than average are more likely mislabeled."
+  },
+  {
+   "expression": "-memorization",
+   "hypothesis": "Negative memorization indicates the model did not overfit to the noisy label, suggesting potential mislabeling."
+  },
+  {
+   "expression": "1 - pred_persistence",
+   "hypothesis": "Pixels with less persistent predictions across training are more likely to be mislabeled."
+  },
+  {
+   "expression": "1 - bbox_fill",
+   "hypothesis": "Irregularly shaped regions (low bounding-box fill) are more likely to contain labeling errors."
+  },
+  {
+   "expression": "local_flag_density",
+   "hypothesis": "High local density of candidate pixels suggests clustered noise worth correcting."
+  },
+  {
+   "expression": "1 - p_pred",
+   "hypothesis": "Low final prediction probability for the assigned class indicates uncertainty and potential mislabeling."
+  },
+  {
+   "expression": "1 / dist_label_edge",
+   "hypothesis": "Pixels near labeled-cell edges are more likely to be boundary errors."
+  },
+  {
+   "expression": "1 - neighbor_pred_agreement",
+   "hypothesis": "Pixels with low neighbor prediction agreement are likely outliers or mislabeled."
+  },
+  {
+   "expression": "disagree_mean - memorization",
+   "hypothesis": "Combines high disagreement with low memorization as dual indicators of noise."
+  },
+  {
+   "expression": "n_pred_classes",
+   "hypothesis": "Regions with multiple predicted classes are more likely to contain labeling conflicts."
+  },
+  {
+   "expression": "1 / log1p(area)",
+   "hypothesis": "Smaller regions are more likely to be spurious or mislabeled."
+  },
+  {
+   "expression": "1 / touching_cell_area",
+   "hypothesis": "Pixels in small labeled cells are more likely to be noise."
+  },
+  {
+   "expression": "disagree_early",
+   "hypothesis": "Early training disagreement suggests initial noise that the model later corrected."
+  },
+  {
+   "expression": "1 - combo_early_persist",
+   "hypothesis": "Low early prediction persistence indicates unstable learning and potential mislabeling."
+  },
+  {
+   "expression": "frac_disagree",
+   "hypothesis": "A higher fraction of training epochs disagreeing with the label implies stronger noise evidence."
+  },
+  {
+   "expression": "disagree_mean * local_disagree_mean",
+   "hypothesis": "Pixels with both region-wide and local disagreement are more likely mislabeled."
+  },
+  {
+   "expression": "rank(disagree_max)",
+   "hypothesis": "Pixels with the highest peak disagreement across epochs are prioritized for correction."
+  },
+  {
+   "expression": "where(disagree_max > 0.9, 1, 0)",
+   "hypothesis": "Only pixels with extreme peak disagreement are worth editing, as they are likely clear noise."
+  },
+  {
+   "expression": "region_disagree_mean + local_disagree_mean",
+   "hypothesis": "Combined regional and local disagreement amplifies signals of mislabeling."
+  },
+  {
+   "expression": "(1 - purity) * (1 - p_pred)",
+   "hypothesis": "Regions with low class purity and low prediction confidence are more likely to be mislabeled."
+  },
+  {
+   "expression": "disagree_mean * (-memorization)",
+   "hypothesis": "High disagreement paired with negative memorization strongly indicates noise."
+  },
+  {
+   "expression": "dist_label_edge * (1 / touching_cell_area)",
+   "hypothesis": "Pixels close to edges of large cells may represent incorrect boundary expansions."
+  },
+  {
+   "expression": "clip(1 - neighbor_pred_agreement, 0, 1) * (1 - purity)",
+   "hypothesis": "Combines neighbor disagreement and region impurity to identify isolated errors."
+  },
+  {
+   "expression": "combo_late_persist - combo_early_persist",
+   "hypothesis": "Late-stage prediction stability contrasts with early instability to highlight noise."
+  }
+ ]
+}

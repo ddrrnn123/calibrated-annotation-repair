@@ -1,0 +1,98 @@
+{
+ "about": {
+  "metric": "model bg/fg Dice on the clean Lizard test set, epoch 100, seed 42, L40S (confident learning's fold models on A100)",
+  "noisy": "no correction",
+  "cleancal": "noisy labels with the 158 calibration patches replaced by their clean labels",
+  "units": "fractions in [0, 1]"
+ },
+ "methods": {
+  "noisy": {
+   "lizard_shrinkage": 0.7366351079174042,
+   "lizard_missing": 0.8820159084575133,
+   "lizard_affine": 0.7575386669838395,
+   "lizard_expansion": 0.6612207877445704,
+   "lizard_edgenoise_mix": 0.7815583351200011,
+   "lizard_adding": 0.8203029394054913
+  },
+  "cleancal": {
+   "lizard_shrinkage": 0.7685753117358329,
+   "lizard_missing": 0.879798514945303,
+   "lizard_affine": 0.7736165058793216,
+   "lizard_expansion": 0.6840346515593883,
+   "lizard_edgenoise_mix": 0.7917285124711815,
+   "lizard_adding": 0.8254766757043688
+  },
+  "flip": {
+   "lizard_shrinkage": 0.7622554068522605,
+   "lizard_missing": 0.8664374033978666,
+   "lizard_affine": 0.7207141863990274,
+   "lizard_expansion": 0.6284288966551335,
+   "lizard_edgenoise_mix": 0.7531195772511263,
+   "lizard_adding": 0.7959574213318272
+  },
+  "bootsoft": {
+   "lizard_shrinkage": 0.7348360741900188,
+   "lizard_missing": 0.8824457550655354,
+   "lizard_affine": 0.7558492824705239,
+   "lizard_expansion": 0.6582430585661659,
+   "lizard_edgenoise_mix": 0.7818255999619452,
+   "lizard_adding": 0.8210395621036737
+  },
+  "gce": {
+   "lizard_shrinkage": 0.7227247575928792,
+   "lizard_missing": 0.884824067463361,
+   "lizard_affine": 0.7875020703986231,
+   "lizard_expansion": 0.6630350409191758,
+   "lizard_edgenoise_mix": 0.7854347958137791,
+   "lizard_adding": 0.8216160639450041
+  },
+  "selfie": {
+   "lizard_shrinkage": 0.7497615037264374,
+   "lizard_missing": 0.8763675301673295,
+   "lizard_affine": 0.7479141068100613,
+   "lizard_expansion": 0.6431936302977661,
+   "lizard_edgenoise_mix": 0.7680140378253237,
+   "lizard_adding": 0.8084554733558058
+  },
+  "ncenmae": {
+   "lizard_shrinkage": 0.6818993630217027,
+   "lizard_missing": 0.8793400462401537,
+   "lizard_affine": 0.8524849021608101,
+   "lizard_expansion": 0.6946488713656023,
+   "lizard_edgenoise_mix": 0.8140288618744884,
+   "lizard_adding": 0.8413553176350932
+  },
+  "nrdice": {
+   "lizard_shrinkage": 0.7291649015164088,
+   "lizard_missing": 0.8843136994054583,
+   "lizard_affine": 0.7771191408368145,
+   "lizard_expansion": 0.6588799778818216,
+   "lizard_edgenoise_mix": 0.782923398965125,
+   "lizard_adding": 0.8187651240004471
+  },
+  "cl": {
+   "lizard_shrinkage": 0.7507836336423113,
+   "lizard_missing": 0.8766709906387625,
+   "lizard_affine": 0.7459760004386715,
+   "lizard_expansion": 0.6485232665762208,
+   "lizard_edgenoise_mix": 0.7707162443406583,
+   "lizard_adding": 0.8104333946582136
+  },
+  "adele": {
+   "lizard_shrinkage": 0.7503130087752552,
+   "lizard_missing": 0.8820159084575133,
+   "lizard_affine": 0.7575386669838395,
+   "lizard_expansion": 0.4838563802264172,
+   "lizard_edgenoise_mix": 0.704088526826882,
+   "lizard_adding": 0.6507232341405804
+  },
+  "casc": {
+   "lizard_shrinkage": 0.7226583309140346,
+   "lizard_missing": 0.8834876783559635,
+   "lizard_affine": 0.7711188795488635,
+   "lizard_expansion": 0.6686740230076205,
+   "lizard_edgenoise_mix": 0.791648918507091,
+   "lizard_adding": 0.8264318392660743
+  }
+ }
+}

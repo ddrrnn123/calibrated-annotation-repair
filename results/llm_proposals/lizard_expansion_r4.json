@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_expansion",
+ "round": 4,
+ "direction": "c2bg",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "disagree_max",
+   "hypothesis": "Pixels with higher maximum disagreement during training are more likely to be mislabeled."
+  },
+  {
+   "expression": "disagree_early",
+   "hypothesis": "Pixels where the model disagreed with the label early in training are more likely to be mislabeled."
+  },
+  {
+   "expression": "disagree_late",
+   "hypothesis": "Pixels where the model disagreed with the label in later training stages are more likely to be mislabeled."
+  },
+  {
+   "expression": "memorization",
+   "hypothesis": "Pixels with higher memorization scores (indicating less memorization of the noisy label) are more likely to be mislabeled."
+  },
+  {
+   "expression": "1 - pred_persistence",
+   "hypothesis": "Pixels where the model's prediction was less persistent across training epochs are more likely to be mislabeled."
+  },
+  {
+   "expression": "1 - purity",
+   "hypothesis": "Regions with lower purity (mixed predicted classes) are more likely to contain mislabeled pixels."
+  },
+  {
+   "expression": "1 / (area + 1)",
+   "hypothesis": "Smaller regions are more likely to be mislabeled noise."
+  },
+  {
+   "expression": "1 - neighbor_pred_agreement",
+   "hypothesis": "Pixels with fewer neighbors sharing the same predicted class are more likely to be mislabeled."
+  },
+  {
+   "expression": "1 - p_pred",
+   "hypothesis": "Pixels with lower final-epoch prediction probabilities for their class are more likely to be mislabeled."
+  },
+  {
+   "expression": "disagree_max + memorization",
+   "hypothesis": "Pixels with both high maximum disagreement and high memorization scores are more likely to be mislabeled."
+  },
+  {
+   "expression": "region_disagree_mean",
+   "hypothesis": "Regions with higher average disagreement across their pixels are more likely to contain mislabeled pixels."
+  },
+  {
+   "expression": "1 - bbox_fill",
+   "hypothesis": "Regions that are sparsely filled within their bounding box are more likely to be mislabeled."
+  },
+  {
+   "expression": "aspect",
+   "hypothesis": "Regions with higher aspect ratios (elongated shapes) are more likely to be mislabeled."
+  },
+  {
+   "expression": "n_pred_classes",
+   "hypothesis": "Regions containing more distinct predicted classes are more likely to have mislabeled pixels."
+  },
+  {
+   "expression": "local_flag_density",
+   "hypothesis": "Pixels in areas with higher local candidate density are more likely to be part of a mislabeled cluster."
+  },
+  {
+   "expression": "local_disagree_mean",
+   "hypothesis": "Pixels in local areas with higher average disagreement are more likely to be mislabeled."
+  },
+  {
+   "expression": "1 / (dist_label_edge + 1)",
+   "hypothesis": "Pixels closer to the nearest label edge are more likely to be mislabeled, especially if they are in the wrong class."
+  },
+  {
+   "expression": "disagree_mean * (1 / (area + 1))",
+   "hypothesis": "Small regions with high average disagreement are more likely to be mislabeled."
+  },
+  {
+   "expression": "(1 - purity) * (1 / (area + 1))",
+   "hypothesis": "Small regions with low purity are more likely to be mislabeled."
+  },
+  {
+   "expression": "rank(disagree_max)",
+   "hypothesis": "Pixels with the highest maximum disagreement during training are prioritized for editing."
+  },
+  {
+   "expression": "zscore(disagree_mean)",
+   "hypothesis": "Pixels with disagree_mean values that are outliers in their distribution are more likely to be mislabeled."
+  },
+  {
+   "expression": "disagree_early + disagree_late",
+   "hypothesis": "Pixels where the model disagreed with the label both early and late in training are more likely to be mislabeled."
+  },
+  {
+   "expression": "frac_disagree",
+   "hypothesis": "Pixels where the model's disagreement with the label increased over time are more likely to be mislabeled."
+  },
+  {
+   "expression": "disagree_max * (1 - neighbor_pred_agreement)",
+   "hypothesis": "Pixels with high model disagreement and low agreement with their neighbors are more likely to be mislabeled."
+  }
+ ]
+}

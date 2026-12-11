@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_expansion",
+ "round": 3,
+ "direction": "c2bg",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "disagree_max",
+   "hypothesis": "Pixels with maximum disagreement during training are more likely to be mislabeled."
+  },
+  {
+   "expression": "disagree_early",
+   "hypothesis": "Early disagreement indicates the model quickly recognized label errors."
+  },
+  {
+   "expression": "-memorization",
+   "hypothesis": "Lower memorization values suggest the model did not memorize the noisy label."
+  },
+  {
+   "expression": "frac_disagree",
+   "hypothesis": "Higher fraction of disagreeing epochs implies higher mislabeling probability."
+  },
+  {
+   "expression": "pred_persistence",
+   "hypothesis": "Persistent predictions across epochs indicate confidence in a different label."
+  },
+  {
+   "expression": "combo_early_max_mem",
+   "hypothesis": "Early max disagreement combined with memorization captures critical learning dynamics."
+  },
+  {
+   "expression": "combo_early_max",
+   "hypothesis": "Early maximum disagreement highlights pixels with prominent early training errors."
+  },
+  {
+   "expression": "combo_mean_persist",
+   "hypothesis": "Mean persistence of combined signals reflects stable disagreement patterns."
+  },
+  {
+   "expression": "combo_late_persist",
+   "hypothesis": "Late persistence of signals suggests stabilized disagreement in later training."
+  },
+  {
+   "expression": "1 - purity",
+   "hypothesis": "Regions with low purity (mixed classes) are more likely to contain mislabeled pixels."
+  },
+  {
+   "expression": "n_pred_classes",
+   "hypothesis": "Regions with many distinct predicted classes are more likely to have incorrect labels."
+  },
+  {
+   "expression": "1 - bbox_fill",
+   "hypothesis": "Sparsely filled bounding boxes indicate irregular or mislabeled regions."
+  },
+  {
+   "expression": "aspect",
+   "hypothesis": "High aspect ratios suggest irregular shapes, which may be artifacts or errors."
+  },
+  {
+   "expression": "-log_area",
+   "hypothesis": "Smaller regions are more likely to be mislabeled due to isolation or noise."
+  },
+  {
+   "expression": "local_disagree_mean",
+   "hypothesis": "Local neighborhoods with high average disagreement are error-prone."
+  },
+  {
+   "expression": "1 - neighbor_pred_agreement",
+   "hypothesis": "Pixels with disagreeing neighbors are more likely to be mislabeled."
+  },
+  {
+   "expression": "1 - p_pred",
+   "hypothesis": "Low model confidence in the predicted class suggests label errors."
+  },
+  {
+   "expression": "dist_label_edge",
+   "hypothesis": "Distance to label edges may indicate boundary mislabeling risks."
+  },
+  {
+   "expression": "1 / touching_cell_area",
+   "hypothesis": "Pixels in very large cells may be less reliable if the model disagrees."
+  },
+  {
+   "expression": "local_flag_density",
+   "hypothesis": "High local candidate density indicates regions with many potential errors."
+  },
+  {
+   "expression": "disagree_max + disagree_early",
+   "hypothesis": "Combining maximum and early disagreement captures both overall and early signals."
+  },
+  {
+   "expression": "zscore(disagree_mean)",
+   "hypothesis": "Standardized mean disagreement highlights outliers likely to be mislabeled."
+  },
+  {
+   "expression": "rank(disagree_max)",
+   "hypothesis": "Percentile rank of maximum disagreement identifies top candidates regardless of scale."
+  },
+  {
+   "expression": "disagree_max - memorization",
+   "hypothesis": "Subtracting memorization from maximum disagreement emphasizes strong disagreement without memorization."
+  }
+ ]
+}

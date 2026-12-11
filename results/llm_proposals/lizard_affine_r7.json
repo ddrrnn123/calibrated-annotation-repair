@@ -1,0 +1,106 @@
+{
+ "variant": "lizard_affine",
+ "round": 7,
+ "direction": "bg2c",
+ "model": "Qwen3-32B",
+ "max_tokens": 24576,
+ "prompt_sha256": "267c8d8c6d95bb2bf1cd1fcd30f6ef5fb09e841fd28c7bc35951ee456cbdbd87",
+ "proposals": [
+  {
+   "expression": "final_disagree",
+   "hypothesis": "Pixels where the model's final prediction strongly disagrees with the noisy label are more likely to be mislabelled."
+  },
+  {
+   "expression": "disagree_mean",
+   "hypothesis": "Pixels with consistently high disagreement across training epochs are more likely to be mislabelled."
+  },
+  {
+   "expression": "disagree_max",
+   "hypothesis": "Pixels where the model's maximum disagreement with the noisy label was highest are more likely to be mislabelled."
+  },
+  {
+   "expression": "disagree_early",
+   "hypothesis": "Early training disagreement indicates noisy labels that the model initially struggled to correct."
+  },
+  {
+   "expression": "disagree_late",
+   "hypothesis": "Late-stage disagreement suggests the model remained uncertain about these pixels' true class."
+  },
+  {
+   "expression": "-memorization",
+   "hypothesis": "Low memorization values indicate the model did not commit to the noisy label, suggesting it was incorrect."
+  },
+  {
+   "expression": "frac_disagree",
+   "hypothesis": "Pixels where the model disagreed with the label for a higher fraction of training epochs are more likely to be mislabelled."
+  },
+  {
+   "expression": "pred_persistence",
+   "hypothesis": "High prediction persistence implies the model consistently predicted against the noisy label, indicating potential errors."
+  },
+  {
+   "expression": "region_disagree_mean",
+   "hypothesis": "Regions with high average disagreement contain more likely mislabelled pixels."
+  },
+  {
+   "expression": "1 / (log1p(area) + 1)",
+   "hypothesis": "Smaller candidate regions are more likely to represent spurious noise or mislabelled fragments."
+  },
+  {
+   "expression": "1 - purity",
+   "hypothesis": "Regions with low class purity contain conflicting predictions, suggesting label errors."
+  },
+  {
+   "expression": "n_pred_classes",
+   "hypothesis": "Regions with multiple predicted classes indicate label inconsistencies and potential errors."
+  },
+  {
+   "expression": "1 / (dist_label_edge + 1)",
+   "hypothesis": "Pixels near labelled cell edges are more likely to be boundary mislabelled pixels."
+  },
+  {
+   "expression": "log1p(touching_cell_area)",
+   "hypothesis": "Pixels adjacent to large cells may represent incorrect expansions of cell boundaries."
+  },
+  {
+   "expression": "local_flag_density",
+   "hypothesis": "High local density of candidate pixels indicates clusters of potential label errors."
+  },
+  {
+   "expression": "local_disagree_mean",
+   "hypothesis": "Local neighborhoods with high average disagreement contain more likely mislabelled pixels."
+  },
+  {
+   "expression": "1 - neighbor_pred_agreement",
+   "hypothesis": "Pixels with low neighbor prediction agreement are more likely to be mislabelled outliers."
+  },
+  {
+   "expression": "1 - p_pred",
+   "hypothesis": "Low final prediction probabilities indicate the model's uncertainty about these pixels' class assignments."
+  },
+  {
+   "expression": "disagree_mean * (1 - purity)",
+   "hypothesis": "Combining training disagreement with regional class purity highlights pixels in both uncertain and inconsistent regions."
+  },
+  {
+   "expression": "combo_early_max_mem",
+   "hypothesis": "Early maximum disagreement combined with memorization patterns captures complex error signals."
+  },
+  {
+   "expression": "aspect",
+   "hypothesis": "High aspect ratios indicate irregular shapes that are more likely to be mislabelled."
+  },
+  {
+   "expression": "1 - bbox_fill",
+   "hypothesis": "Regions with low bounding box fill factors have irregular shapes suggesting label errors."
+  },
+  {
+   "expression": "disagree_early + disagree_late",
+   "hypothesis": "Combined early and late disagreement captures persistent uncertainty across training."
+  },
+  {
+   "expression": "log1p(area)",
+   "hypothesis": "Larger candidate regions are more likely to represent incorrect cell expansions or merges."
+  }
+ ]
+}
